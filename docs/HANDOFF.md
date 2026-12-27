@@ -45,3 +45,11 @@
 - `id`: Hitung masa pemberitahuan kerja AngG (6 mgg–5 bln) dan keluar sewa MRG (1 thn + 3 bln) di Austria beserta surat resmi berbahasa Jerman.
 - `vi`: Tính thời hạn báo trước việc làm AngG (6 tuần–5 tháng) và chấm dứt thuê nhà MRG (1 năm + 3 tháng) tại Áo kèm mẫu thư tiếng Đức.
 - `th`: คำนวณระยะแจ้งเลิกจ้าง AngG (6 สัปดาห์–5 เดือน) และแจ้งย้ายออกเช่าบ้าน MRG (1 ปี + 3 เดือน) ในออสเตรีย พร้อมพิมพ์จดหมายภาษาเยอรมัน
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T17:36:00.140Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/at-kuendigung（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/at-kuendigung/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs at-kuendigung --sync --queue` 投遞至 `webApps` 待合批收錄。
