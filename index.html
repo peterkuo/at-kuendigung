@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="AT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="at-kuendigung — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Austria Angestelltengesetz (§ 20 AngG) employment notice and MRG (§ 29) residential lease termination calculator with printable German notice letter. 100% local and offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="at-kuendigung">
-  <meta property="og:description" content="at-kuendigung — a simple offline counter for phones, tablets and desktops.">
-  <title>at-kuendigung</title>
+  <meta property="og:title" content="AT Notice &amp; MRG Lease">
+  <meta property="og:description" content="Calculate Austrian AngG job notice periods (6w–5m) and MRG apartment 1-year minimum + 3-month termination dates, and print a formal German notice letter.">
+  <title>AT Notice &amp; MRG Lease</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,29 +25,314 @@
   <!-- /web:head -->
 </head>
 <body>
+  <div id="fatalBanner" class="fatal-banner" role="alert" hidden>
+    <span id="fatalMessage">An unexpected error occurred. Your data stays local.</span>
+    <button id="fatalRecoverBtn" type="button">Reset &amp; Reload</button>
+  </div>
+
   <main>
-    <header>
-      <strong dir="ltr">at-kuendigung</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="app-header">
+      <div class="brand">
+        <strong data-text="appTitle">AT Notice &amp; MRG</strong>
+        <span class="region-pill" dir="ltr">AT</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="law-review-banner" role="status" hidden>
+      <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="lawReviewText"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button id="tabJob" type="button" role="tab" aria-selected="true" aria-controls="panelJob" data-text="tabJob">AngG Job</button>
+      <button id="tabMrg" type="button" role="tab" aria-selected="false" aria-controls="panelMrg" data-text="tabMrg">MRG Lease</button>
+      <button id="tabLetter" type="button" role="tab" aria-selected="false" aria-controls="panelLetter" data-text="tabLetter">Letter</button>
+    </nav>
+
+    <div class="workspace">
+      <div class="left-col">
+        <div class="desktop-domain-bar" role="group" aria-label="Rechtsgebiet">
+          <button id="deskTabJob" type="button" class="seg-btn is-selected" data-text="tabJob">AngG Job</button>
+          <button id="deskTabMrg" type="button" class="seg-btn" data-text="tabMrg">MRG Miete</button>
+        </div>
+
+        <section id="panelJob" class="panel is-active" aria-labelledby="tabJob">
+          <div class="card form-card">
+            <div class="card-head-row">
+              <h1 class="card-title" data-text="modeJobTitle">Dienstverhältnis (AngG / ABGB)</h1>
+              <span class="badge-law" dir="ltr">§ 20 AngG</span>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="roleLabel">Kündigende Partei</span>
+              <div class="seg-group" role="group">
+                <button id="roleEmployerBtn" type="button" class="seg-btn is-selected" data-text="roleEmployer">Arbeitgeber (6W–5M)</button>
+                <button id="roleEmployeeBtn" type="button" class="seg-btn" data-text="roleEmployee">Arbeitnehmer (1M)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="directionLabel">Berechnungsrichtung</span>
+              <div class="seg-group" role="group">
+                <button id="jobDirForwardBtn" type="button" class="seg-btn is-selected" data-text="dirForward">Ab Zugang → Enddatum</button>
+                <button id="jobDirReverseBtn" type="button" class="seg-btn" data-text="dirReverse">Wunsch-Ende → Frist</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span data-text="entryDateLabel">Eintrittsdatum</span>
+                <input id="entryDate" type="date" size="1">
+              </label>
+              <label class="field">
+                <span id="jobRefDateLabel" data-text="noticeDateLabel">Zugangsdatum (Einlangen)</span>
+                <input id="jobRefDate" type="date" size="1">
+              </label>
+            </div>
+
+            <div id="tenureReadout" class="info-pill tabular"></div>
+
+            <label id="employerTermField" class="field">
+              <span data-text="termRuleLabel">Kündigungstermin (AG)</span>
+              <select id="employerTerm">
+                <option value="quarter" data-text="termQuarter">Quartalsende (gesetzl. § 20 Abs. 2)</option>
+                <option value="15th_or_month_end" data-text="term15thOrEnd">15. oder Monatsletzter (vertragl. § 20 Abs. 3)</option>
+              </select>
+            </label>
+
+            <details class="sub-details">
+              <summary data-text="anggExceptions">Sonderfälle &amp; Vertragsoptionen</summary>
+              <div class="sub-details-body">
+                <label class="check-row">
+                  <input id="probationCheck" type="checkbox">
+                  <span data-text="probationToggle">Probemonat (§ 19 Abs. 2 AngG: jederzeit fristlos)</span>
+                </label>
+                <label id="empMonthsField" class="field" hidden>
+                  <span data-text="empMonthsLabel">Vereinbarte AN-Frist (Standard: 1 Mon.)</span>
+                  <select id="empMonths">
+                    <option value="1" data-text="empMonths1">1 Monat (gesetzl. § 20 Abs. 4)</option>
+                    <option value="2" data-text="empMonths2">2 Monate (vertragl.)</option>
+                    <option value="3" data-text="empMonths3">3 Monate (vertragl.)</option>
+                    <option value="6" data-text="empMonths6">6 Monate (max. zulässig)</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="panelMrg" class="panel" aria-labelledby="tabMrg">
+          <div class="card form-card">
+            <div class="card-head-row">
+              <h2 class="card-title" data-text="modeMrgTitle">Wohnungsmiete (MRG § 29)</h2>
+              <span class="badge-law" dir="ltr">§ 29 MRG</span>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="leaseModeLabel">Mietvertragsart</span>
+              <div class="seg-group seg-3" role="group">
+                <button id="mrgFixedBtn" type="button" class="seg-btn is-selected" data-text="leaseFixedMrg">Befristet (1J + 3M)</button>
+                <button id="mrgOpenBtn" type="button" class="seg-btn" data-text="leaseOpenMrg">Unbefristet (3M)</button>
+                <button id="mrgAbgbBtn" type="button" class="seg-btn" data-text="leaseAbgb">ABGB (1M)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="directionLabel">Berechnungsrichtung</span>
+              <div class="seg-group" role="group">
+                <button id="mrgDirForwardBtn" type="button" class="seg-btn is-selected" data-text="dirForward">Ab Zugang → Enddatum</button>
+                <button id="mrgDirReverseBtn" type="button" class="seg-btn" data-text="dirReverse">Wunsch-Ende → Frist</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span data-text="leaseStartLabel">Mietbeginn (Vertragsstart)</span>
+                <input id="leaseStart" type="date" size="1">
+              </label>
+              <label class="field">
+                <span id="mrgRefDateLabel" data-text="mrgNoticeLabel">Geplanter Zugang der Kündigung</span>
+                <input id="mrgRefDate" type="date" size="1">
+              </label>
+            </div>
+
+            <div id="mrgLockInfo" class="info-pill tabular"></div>
+          </div>
+        </section>
+
+        <div id="mobileResultSummary" class="card mobile-summary-card">
+          <div class="mobile-sum-top">
+            <div>
+              <span id="mobResHeadline" class="hero-label">Beendigungsdatum</span>
+              <output id="mobResMainDate" class="mob-date tabular" dir="ltr">—</output>
+            </div>
+            <span id="mobResBadge" class="status-badge is-valid">Fristgerecht</span>
+          </div>
+          <div class="mobile-sum-meta tabular">
+            <span id="mobResPeriod">—</span>
+            <span>·</span>
+            <span id="mobResTerm">—</span>
+          </div>
+          <p id="mobResWarn" class="inline-warn" hidden></p>
+          <button id="mobileOpenLetterBtn" type="button" class="btn-secondary" data-text="mobileOpenLetter">Zum Schreiben →</button>
+        </div>
+
+        <details id="letterDetails" class="card sub-card">
+          <summary data-text="letterDetailsSummary">Daten für Kündigungsschreiben (optional, lokal)</summary>
+          <div class="grid-2 details-grid">
+            <label class="field">
+              <span data-text="senderNameLabel">Absender (Name / Firma)</span>
+              <input id="senderName" type="text" size="1" autocomplete="name">
+            </label>
+            <label class="field">
+              <span data-text="senderAddrLabel">Absender-Adresse</span>
+              <input id="senderAddr" type="text" size="1" autocomplete="street-address">
+            </label>
+            <label class="field">
+              <span data-text="recipientNameLabel">Empfänger (Firma / Vermieter)</span>
+              <input id="recipientName" type="text" size="1" autocomplete="organization">
+            </label>
+            <label class="field">
+              <span data-text="recipientAddrLabel">Empfänger-Adresse</span>
+              <input id="recipientAddr" type="text" size="1" autocomplete="off">
+            </label>
+            <label class="field span-2">
+              <span data-text="contractRefLabel">Aktenzeichen / Top / Wohnung (optional)</span>
+              <input id="contractRef" type="text" size="1" autocomplete="off">
+            </label>
+          </div>
+        </details>
+
+        <div class="left-utility-row">
+          <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Beispiel laden</button>
+          <button id="resetBtn" type="button" class="btn-ghost-danger" data-text="resetAll">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <section id="panelLetter" class="panel right-col" aria-labelledby="tabLetter">
+        <div class="card result-card">
+          <div class="result-top">
+            <div>
+              <span id="resDomainTag" class="domain-chip">AngG § 20 / ABGB § 1159</span>
+              <div id="resHeadline" class="hero-label">Beendigungsdatum</div>
+              <output id="resMainDate" class="hero-date tabular" dir="ltr">—</output>
+            </div>
+            <span id="resStatusBadge" class="status-badge is-valid">Fristgerecht</span>
+          </div>
+
+          <div class="metrics-row tabular">
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resNoticeDateLabel">Zugangsdatum</span>
+              <strong id="resNoticeDate" dir="ltr">—</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resEffectiveExitLabel">Vertragsende</span>
+              <strong id="resExitDate" dir="ltr">—</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resDurationLabel">Kündigungsfrist</span>
+              <strong id="resPeriod">—</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resCountdownLabel">Vorlaufzeit</span>
+              <strong id="resCountdown" dir="ltr">—</strong>
+            </div>
+          </div>
+
+          <p id="resAlertBox" class="inline-warn" hidden></p>
+
+          <div id="anggTierWrap" class="tier-strip-wrap">
+            <div id="anggTierLabel" class="tier-caption"></div>
+            <div id="anggTierStrip" class="tier-strip tabular" aria-label="AngG Staffel"></div>
+          </div>
+
+          <div id="mrgMilestoneWrap" class="milestone-wrap" hidden>
+            <div class="milestone-grid tabular">
+              <div class="mile-item">
+                <span data-text="mrgMilestoneStart">Mietbeginn</span>
+                <strong id="mileStart" dir="ltr">—</strong>
+              </div>
+              <div class="mile-item">
+                <span data-text="mrgMilestoneLock">1 J. Bindung endet</span>
+                <strong id="mileLock" dir="ltr">—</strong>
+              </div>
+              <div class="mile-item">
+                <span data-text="mrgMilestoneExit">Frühester Auszug</span>
+                <strong id="mileExit" dir="ltr">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <p id="disclaimerInline" class="disclaimer"></p>
+        </div>
+
+        <div class="card preview-card">
+          <div class="preview-toolbar">
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span data-text="printBtn">Drucken / PDF</span>
+            </button>
+            <button id="copyLetterBtn" type="button" class="btn-secondary">
+              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copyLetterBtn">Schreiben kopieren</span>
+            </button>
+          </div>
+
+          <article id="letterSheet" class="letter-sheet" lang="de" dir="ltr">
+            <div class="letter-sender">
+              <strong id="docSenderName"></strong>
+              <span id="docSenderAddr"></span>
+            </div>
+            <div class="letter-recipient">
+              <strong id="docRecipientName"></strong>
+              <span id="docRecipientAddr"></span>
+            </div>
+            <div id="docPlaceDate" class="letter-date tabular"></div>
+            <h2 id="docSubject" class="letter-subject"></h2>
+            <div id="docBody" class="letter-body"></div>
+            <div class="letter-sign">
+              <p id="docClosing"></p>
+              <div class="sign-line"></div>
+              <p id="docSignName" class="sign-name"></p>
+            </div>
+            <div id="docReceipt" class="letter-receipt"></div>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <button id="share" type="button" data-text="share">Share tool</button>
+
+    <div class="guide-box">
+      <h3 data-text="guideTitle">Austrian Legal Quick Guide</h3>
+      <p id="guideSec1"></p>
+      <p id="guideSec2"></p>
+      <p id="guideSec3"></p>
+    </div>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>

@@ -1,6 +1,6 @@
 {
-  "name": "at-kuendigung",
-  "short_name": "at-kuendigung",
+  "name": "AT Notice & MRG Lease",
+  "short_name": "AT Notice",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

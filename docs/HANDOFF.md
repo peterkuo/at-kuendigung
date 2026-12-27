@@ -2,40 +2,46 @@
 
 ## 施工前查核與適用條件
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- **查核日期**：2026-12-28（第三期國家特化 App 產線首建 `v001 · Beta`）
+- **地區分類**：**(A) 類硬法規／硬格式地區限定** · ISO 3166-1 alpha-2：`AT`（Austria，奧地利）· 公開清單 `webApps` 標記 `data-region="AT"`。
+- **適用法規與常數（`calc.js` `LAW_META`）**：
+  - `region: 'AT'`、`taxYear: '2025-2026'`、`effectiveFrom: '2025-01-01'`、`reviewDue: '2027-01-01'`、`authority: 'RIS Austria (AngG § 20 / ABGB § 1159 / MRG § 29)'`。
+  - 涵蓋 `AngG § 20`／`ABGB § 1159` 雇主依年資 6 週–5 個月解約通知期（季底／合約 15 日或月底）、受僱人 1 個月至月底、試用期 `§ 19 Abs. 2`、以及 `MRG § 29 Abs. 2` 定期住宅租約滿 1 年鎖定期＋3 個月至月底書面退租與 `§ 1116 ABGB` 例外。
+- **Beta 語系豁免與 `R127`**：`v001 · Beta` 採雙語 `[de, en]`（首選語系不支援時一律回退 `en`）；`#language` 收折於「？」頂端，手機頂列維持單行 `44px`。轉正摘 `Beta` 前須補齊全 18 語系 UI 與 `PERSONA-QA.md`。
+- **R053 分享歸類**：含個人姓名／地址風險，將 `#share` 收進「？」頂端且僅分享純工具摘要與公開網址（零個資）；`#moreApps` 僅置於「？」底部。
+- **裝置與離線**：支援桌機雙欄一屏（`1280×800`）、手機三分頁（`390×844`）、A4 乾淨列印（`@media print`）與單檔離線 `offline.html`。不適用 Siri 捷徑與硬體感測器。
 
-## 預覽編號
+## 預覽與版本狀態
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- **版本**：`v001 · Beta`（`version.js`：`const RELEASE = 'v001';`，頁首低調純文字 `v001 · Beta by TaiOne`）。
+- **歷史版本**：首發 `v001 · Beta`，`history/index.json` 為 `[]`，`tools/blocked-versions.json` 為 `[]`。
+- **發布狀態**：**已完成本機乾淨提交與 Local 清單登記，待 GH 發布員統一建倉、推送、啟用 Pages 與投遞 `directory-queue`**。
 
-## 歷史版本
+## 硬防線與獨立唯讀「評審團 2.1」驗收結果
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- `node --test tools/verify.mjs`：**21/21 PASS**（含 `[de, en]` 回退、`LAW_META`／`reviewDue` 跨年度黃條、`AngG § 20`／`MRG § 29` `Date.UTC()` 邊界與月底夾緊、`offline.html` 精確白名單、`sw.js` 預快取、GoatCounter、18 語 `directory-names.json`、孤兒控件檢核）。
+- `node ../webapp-kit/tools/stability-lint.mjs . --strict`：**PASS（0 error, 0 warn）**。
+- `node ../webapp-kit/tools/stability-smoke.mjs at-kuendigung`：**PASS（8/8 gates）**。
+- 無頭 Edge 隔離實機量測：桌機 `1280×800` `shRatio = 1.09`（Job）／`1.04`（MRG），手機 `390×844` `<header> = 44px`、水平溢位 `false`、`shRatio = 1.26`（Job）／`1.20`（MRG）／`1.64`（Letter）。
+- **獨立唯讀評審團 2.1 最終評分**：**95 / 100**（第 1 輪 91 → 修復全部 3 項 P2 後第 2 輪 **95 / 100**，**零 P0 / P1**，R105 / R110 / R099 / R053 / R127 / R130 / R203 全數 Pass）。
 
-## 正式站瀏覽統計
+## 18 語系一句話自然簡介草稿（`R040`）
 
-- 使用 taione 的 GoatCounter，限定正式站 /at-kuendigung/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 at-kuendigung 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- `en`: Calculate Austrian AngG job notice periods (6w–5m) and MRG 1-year + 3-month lease exits, and print a formal German notice letter.
+- `zh-TW`: 試算奧地利 AngG 勞資解約通知期（6 週至 5 個月）與 MRG 租約 1 年鎖定及 3 個月退租日，並即時列印德文正式解約信。
+- `zh-CN`: 试算奥地利 AngG 劳资解约通知期（6 周至 5 个月）与 MRG 租约 1 年锁定及 3 个月退租日，并即时打印德文正式解约信。
+- `ja`: オーストリアのAngG解雇・退職予告期間（6週〜5か月）とMRG賃貸契約の1年最低期間＋3か月前解約日を計算し、ドイツ語解約通知書を印刷できます。
+- `ko`: 오스트리아 AngG 근로 해지예고(6주~5개월)와 MRG 임대 1년 의무기간+3개월 퇴거일을 계산하고 독일어 해지통지서를 인쇄합니다.
+- `es`: Calcula los plazos de preaviso laboral AngG (6 sem.–5 m.) y rescisión de alquiler MRG (1 año + 3 meses) en Austria con carta formal en alemán.
+- `pt`: Calcule prazos de aviso prévio AngG (6 sem.–5 m.) e rescisão de aluguel MRG (1 ano + 3 meses) na Áustria e imprima a carta formal em alemão.
+- `fr`: Calculez les préavis AngG (6 sem.–5 mois) et la résiliation de bail MRG (1 an + 3 mois) en Autriche avec lettre officielle en allemand.
+- `de`: Berechnet österreichische Kündigungsfristen nach AngG (6W–5M) sowie MRG-Wohnungskündigungen (1J Bindung + 3M) samt druckfertigem Schreiben.
+- `it`: Calcola i termini di preaviso AngG (6 sett.–5 mesi) e disdetta affitto MRG (1 anno + 3 mesi) in Austria con lettera formale in tedesco.
+- `ru`: Рассчитайте сроки увольнения по AngG (6 нед.–5 мес.) и расторжения аренды MRG (1 год + 3 мес.) в Австрии с печатным письмом на немецком.
+- `tr`: Avusturya'da AngG iş fesih sürelerini (6 hafta–5 ay) ve MRG kira (1 yıl + 3 ay) çıkış tarihini hesaplayıp Almanca resmi fesih mektubu yazdırın.
+- `ar`: احسب مهل إنهاء العمل AngG (6 أسابيع–5 أشهر) وإخلاء إيجار MRG (سنة + 3 أشهر) في النمسا مع طباعة خطاب رسمي بالألمانية.
+- `hi`: ऑस्ट्रिया के AngG नौकरी नोटिस (6 सप्ताह–5 माह) व MRG किराया (1 वर्ष + 3 माह) निकासी तिथि की गणना करें और जर्मन पत्र प्रिंट करें।
+- `bn`: অস্ট্রিয়ার AngG চাকরির নোটিশ (৬ সপ্তাহ–৫ মাস) ও MRG ভাড়া (১ বছর + ৩ মাস) ছাড়ার তারিখ হিসাব করে জার্মান চিঠি প্রিন্ট করুন।
+- `id`: Hitung masa pemberitahuan kerja AngG (6 mgg–5 bln) dan keluar sewa MRG (1 thn + 3 bln) di Austria beserta surat resmi berbahasa Jerman.
+- `vi`: Tính thời hạn báo trước việc làm AngG (6 tuần–5 tháng) và chấm dứt thuê nhà MRG (1 năm + 3 tháng) tại Áo kèm mẫu thư tiếng Đức.
+- `th`: คำนวณระยะแจ้งเลิกจ้าง AngG (6 สัปดาห์–5 เดือน) และแจ้งย้ายออกเช่าบ้าน MRG (1 ปี + 3 เดือน) ในออสเตรีย พร้อมพิมพ์จดหมายภาษาเยอรมัน

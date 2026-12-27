@@ -1,114 +1,1196 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="AT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="at-kuendigung — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Austria Angestelltengesetz (§ 20 AngG) employment notice and MRG (§ 29) residential lease termination calculator with printable German notice letter. 100% local and offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="at-kuendigung">
-  <meta property="og:description" content="at-kuendigung — a simple offline counter for phones, tablets and desktops.">
-  <title>at-kuendigung</title>
+  <meta property="og:title" content="AT Notice &amp; MRG Lease">
+  <meta property="og:description" content="Calculate Austrian AngG job notice periods (6w–5m) and MRG apartment 1-year minimum + 3-month termination dates, and print a formal German notice letter.">
+  <title>AT Notice &amp; MRG Lease</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
-[hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #efede4;
+  --ink: #1f2b24;
+  --ink-muted: #536158;
+  --accent: #2d5542;
+  --accent-ink: #ffffff;
+  --warn: #8a5614;
+  --warn-bg: #fbf0da;
+  --warn-border: #e2be7d;
+  --danger: #942b2b;
+  --danger-bg: #fae9e9;
+  --ok-bg: #e6f0ea;
+  --line: #dad7cb;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 32px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
 }
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(24px, 3.2svh, 40px); }
 }
 @media (max-height: 500px) {
-  :root { --top-gap: 28px }
+  :root { --top-gap: 14px; }
 }
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@media (max-width: 600px) {
+  :root { --top-gap: 10px; }
+}
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+* { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+@media screen {
+  [hidden] { display: none !important; }
+}
+#update[hidden] { display: none; }
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.fatal-banner {
+  width: min(100%, 74rem);
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+main {
+  width: min(100%, 74rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.region-pill {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.meta-ver {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.byline { opacity: 0.85; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.93); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+#help {
+  padding: 0 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.law-review-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.inline-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 13px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.desktop-domain-bar {
+  display: none;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.left-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+
+.panel { display: none; min-width: 0; }
+.panel.is-active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  min-width: 0;
+}
+
+.card-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-title { margin: 0; font-size: 1.02rem; }
+.badge-law {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--ok-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+
+.field > span,
+.field-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.span-2 { grid-column: 1 / -1; }
+
+.seg-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 11px;
+}
+.seg-group.seg-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.seg-btn {
+  background: transparent;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 8px;
+}
+.seg-btn.is-selected {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px #00000014;
+}
+
+.info-pill {
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.83rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.sub-details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.sub-details summary,
+.sub-card summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+}
+.sub-details-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 8px;
+}
+.details-grid {
+  padding-top: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.left-utility-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--line);
+}
+.btn-ghost-danger {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.mobile-summary-card {
+  gap: 8px;
+}
+.mobile-sum-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.mob-date {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.15;
+}
+.mobile-sum-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.domain-chip {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.hero-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.hero-date {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  line-height: 1.15;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-badge.is-valid { background: var(--ok-bg); color: var(--accent); }
+.status-badge.is-warn { background: var(--warn-bg); color: var(--warn); }
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.metric-cell {
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 7px 9px;
+  min-width: 0;
+}
+.metric-k {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.metric-cell strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inline-warn {
+  margin: 0;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  line-height: 1.38;
+}
+
+.tier-strip-wrap,
+.milestone-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.tier-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.tier-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.tier-step {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 4px;
+  text-align: center;
+  background: var(--surface);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+.tier-step strong {
+  display: block;
+  font-size: 0.8rem;
+}
+.tier-step.is-active {
+  border-color: var(--accent);
+  background: var(--ok-bg);
+  color: var(--accent);
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.mile-item {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 8px;
+  background: var(--surface-alt);
+  font-size: 0.75rem;
+}
+.mile-item span { display: block; color: var(--ink-muted); }
+.mile-item strong { display: block; font-size: 0.85rem; margin-top: 2px; }
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+}
+
+.preview-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.letter-sheet {
+  background: #ffffff;
+  color: #1a211c;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.letter-sender {
+  font-size: 0.78rem;
+  color: #4b5750;
+  border-bottom: 1px solid #e4e2d8;
+  padding-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.letter-recipient {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  font-size: 0.84rem;
+}
+.letter-date {
+  text-align: right;
+  font-size: 0.82rem;
+  color: #4b5750;
+}
+.letter-subject {
+  margin: 2px 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+.letter-body p {
+  margin: 0 0 8px;
+}
+.letter-body p:last-child { margin-bottom: 0; }
+.letter-sign {
+  margin-top: 4px;
+}
+.letter-sign p { margin: 0; }
+.sign-line {
+  width: 190px;
+  max-width: 100%;
+  border-bottom: 1px solid #7f8a82;
+  height: 22px;
+  margin-bottom: 4px;
+}
+.sign-name { font-size: 0.82rem; color: #3d4841; }
+.letter-receipt {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #c8c5b8;
+  font-size: 0.76rem;
+  color: #536158;
+}
+
+@media (max-width: 560px) {
+  .brand { gap: 6px; }
+  .brand strong { font-size: 0.96rem; }
+  .meta-ver { font-size: 0.74rem; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tier-strip { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tier-step { flex: 1 1 calc(33% - 4px); padding: 5px 6px; }
+  .milestone-grid { grid-template-columns: minmax(0, 1fr); }
+  .seg-group.seg-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 959px) {
+  .workspace[data-mobile-tab="letter"] .left-col { order: 2; }
+  .workspace[data-mobile-tab="letter"] .right-col { order: 1; }
+  .workspace[data-mobile-tab="letter"] .mobile-summary-card,
+  .workspace[data-mobile-tab="letter"] .left-utility-row { display: none; }
+}
+
+@media (min-width: 960px) {
+  .tabs,
+  .mobile-summary-card { display: none; }
+  .desktop-domain-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--surface-alt);
+    padding: 4px;
+    border-radius: 13px;
+  }
+  .workspace {
+    grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .right-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    position: sticky;
+    top: 12px;
+  }
+  .result-card { padding: 12px 15px; gap: 8px; }
+  .preview-card { padding: 12px 15px; gap: 10px; }
+  .letter-sheet { padding: 14px 18px; gap: 8px; font-size: 0.84rem; line-height: 1.42; }
+}
+
+/* Help dialog */
+dialog {
+  width: min(33rem, calc(100vw - 24px));
+  max-height: min(88dvh, 720px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 18px 20px;
+  box-shadow: 0 18px 48px #00000028;
+}
+dialog::backdrop { background: #141c1758; backdrop-filter: blur(2px); }
+dialog form[method="dialog"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+dialog h2 { margin: 0; font-size: 1.1rem; }
+dialog h3 { margin: 14px 0 4px; font-size: 0.92rem; }
+dialog p { margin: 0 0 8px; font-size: 0.88rem; line-height: 1.45; color: var(--ink-muted); }
+dialog #close {
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lang-row label { font-size: 0.9rem; font-weight: 600; }
+.lang-row select {
+  min-width: 150px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+#share, #update, #offline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+#offline small { opacity: 0.72; font-weight: 500; }
+
+.guide-box {
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+}
+.guide-box h3 { margin-top: 0; color: var(--ink); }
+.guide-box p:last-child { margin-bottom: 0; }
+
+#versions {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+#versions summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+}
+.current-version {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin: 6px 0;
+}
+#pastVersions {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+#pastVersions li > span { display: flex; gap: 6px; }
+#pastVersions a {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+dialog footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.footer-links a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+}
+.footer-links a:hover { text-decoration: underline; }
+
+#toast {
+  position: fixed;
+  inset: auto 50% 20px auto;
+  transform: translateX(50%);
+  margin: 0;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--accent-ink);
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px #00000033;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+#toast span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#toast:not(:popover-open) { display: none; }
+#toast button {
+  min-width: auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff24;
+  color: #ffffff;
+  font-size: 0.82rem;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: #ffffff;
+    display: block;
+  }
+  .app-header,
+  .law-review-banner,
+  .tabs,
+  .left-col,
+  .result-card,
+  .preview-toolbar,
+  .fatal-banner,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+  .workspace,
+  .right-col,
+  .preview-card {
+    display: block !important;
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  .letter-sheet {
+    border: none;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
 }
 </style>
 </head>
 <body>
+  <div id="fatalBanner" class="fatal-banner" role="alert" hidden>
+    <span id="fatalMessage">An unexpected error occurred. Your data stays local.</span>
+    <button id="fatalRecoverBtn" type="button">Reset &amp; Reload</button>
+  </div>
+
   <main>
-    <header>
-      <strong dir="ltr">at-kuendigung</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="app-header">
+      <div class="brand">
+        <strong data-text="appTitle">AT Notice &amp; MRG</strong>
+        <span class="region-pill" dir="ltr">AT</span>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> · Beta <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReviewBanner" class="law-review-banner" role="status" hidden>
+      <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="lawReviewText"></span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button id="tabJob" type="button" role="tab" aria-selected="true" aria-controls="panelJob" data-text="tabJob">AngG Job</button>
+      <button id="tabMrg" type="button" role="tab" aria-selected="false" aria-controls="panelMrg" data-text="tabMrg">MRG Lease</button>
+      <button id="tabLetter" type="button" role="tab" aria-selected="false" aria-controls="panelLetter" data-text="tabLetter">Letter</button>
+    </nav>
+
+    <div class="workspace">
+      <div class="left-col">
+        <div class="desktop-domain-bar" role="group" aria-label="Rechtsgebiet">
+          <button id="deskTabJob" type="button" class="seg-btn is-selected" data-text="tabJob">AngG Job</button>
+          <button id="deskTabMrg" type="button" class="seg-btn" data-text="tabMrg">MRG Miete</button>
+        </div>
+
+        <section id="panelJob" class="panel is-active" aria-labelledby="tabJob">
+          <div class="card form-card">
+            <div class="card-head-row">
+              <h1 class="card-title" data-text="modeJobTitle">Dienstverhältnis (AngG / ABGB)</h1>
+              <span class="badge-law" dir="ltr">§ 20 AngG</span>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="roleLabel">Kündigende Partei</span>
+              <div class="seg-group" role="group">
+                <button id="roleEmployerBtn" type="button" class="seg-btn is-selected" data-text="roleEmployer">Arbeitgeber (6W–5M)</button>
+                <button id="roleEmployeeBtn" type="button" class="seg-btn" data-text="roleEmployee">Arbeitnehmer (1M)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="directionLabel">Berechnungsrichtung</span>
+              <div class="seg-group" role="group">
+                <button id="jobDirForwardBtn" type="button" class="seg-btn is-selected" data-text="dirForward">Ab Zugang → Enddatum</button>
+                <button id="jobDirReverseBtn" type="button" class="seg-btn" data-text="dirReverse">Wunsch-Ende → Frist</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span data-text="entryDateLabel">Eintrittsdatum</span>
+                <input id="entryDate" type="date" size="1">
+              </label>
+              <label class="field">
+                <span id="jobRefDateLabel" data-text="noticeDateLabel">Zugangsdatum (Einlangen)</span>
+                <input id="jobRefDate" type="date" size="1">
+              </label>
+            </div>
+
+            <div id="tenureReadout" class="info-pill tabular"></div>
+
+            <label id="employerTermField" class="field">
+              <span data-text="termRuleLabel">Kündigungstermin (AG)</span>
+              <select id="employerTerm">
+                <option value="quarter" data-text="termQuarter">Quartalsende (gesetzl. § 20 Abs. 2)</option>
+                <option value="15th_or_month_end" data-text="term15thOrEnd">15. oder Monatsletzter (vertragl. § 20 Abs. 3)</option>
+              </select>
+            </label>
+
+            <details class="sub-details">
+              <summary data-text="anggExceptions">Sonderfälle &amp; Vertragsoptionen</summary>
+              <div class="sub-details-body">
+                <label class="check-row">
+                  <input id="probationCheck" type="checkbox">
+                  <span data-text="probationToggle">Probemonat (§ 19 Abs. 2 AngG: jederzeit fristlos)</span>
+                </label>
+                <label id="empMonthsField" class="field" hidden>
+                  <span data-text="empMonthsLabel">Vereinbarte AN-Frist (Standard: 1 Mon.)</span>
+                  <select id="empMonths">
+                    <option value="1" data-text="empMonths1">1 Monat (gesetzl. § 20 Abs. 4)</option>
+                    <option value="2" data-text="empMonths2">2 Monate (vertragl.)</option>
+                    <option value="3" data-text="empMonths3">3 Monate (vertragl.)</option>
+                    <option value="6" data-text="empMonths6">6 Monate (max. zulässig)</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="panelMrg" class="panel" aria-labelledby="tabMrg">
+          <div class="card form-card">
+            <div class="card-head-row">
+              <h2 class="card-title" data-text="modeMrgTitle">Wohnungsmiete (MRG § 29)</h2>
+              <span class="badge-law" dir="ltr">§ 29 MRG</span>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="leaseModeLabel">Mietvertragsart</span>
+              <div class="seg-group seg-3" role="group">
+                <button id="mrgFixedBtn" type="button" class="seg-btn is-selected" data-text="leaseFixedMrg">Befristet (1J + 3M)</button>
+                <button id="mrgOpenBtn" type="button" class="seg-btn" data-text="leaseOpenMrg">Unbefristet (3M)</button>
+                <button id="mrgAbgbBtn" type="button" class="seg-btn" data-text="leaseAbgb">ABGB (1M)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-text="directionLabel">Berechnungsrichtung</span>
+              <div class="seg-group" role="group">
+                <button id="mrgDirForwardBtn" type="button" class="seg-btn is-selected" data-text="dirForward">Ab Zugang → Enddatum</button>
+                <button id="mrgDirReverseBtn" type="button" class="seg-btn" data-text="dirReverse">Wunsch-Ende → Frist</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span data-text="leaseStartLabel">Mietbeginn (Vertragsstart)</span>
+                <input id="leaseStart" type="date" size="1">
+              </label>
+              <label class="field">
+                <span id="mrgRefDateLabel" data-text="mrgNoticeLabel">Geplanter Zugang der Kündigung</span>
+                <input id="mrgRefDate" type="date" size="1">
+              </label>
+            </div>
+
+            <div id="mrgLockInfo" class="info-pill tabular"></div>
+          </div>
+        </section>
+
+        <div id="mobileResultSummary" class="card mobile-summary-card">
+          <div class="mobile-sum-top">
+            <div>
+              <span id="mobResHeadline" class="hero-label">Beendigungsdatum</span>
+              <output id="mobResMainDate" class="mob-date tabular" dir="ltr">—</output>
+            </div>
+            <span id="mobResBadge" class="status-badge is-valid">Fristgerecht</span>
+          </div>
+          <div class="mobile-sum-meta tabular">
+            <span id="mobResPeriod">—</span>
+            <span>·</span>
+            <span id="mobResTerm">—</span>
+          </div>
+          <p id="mobResWarn" class="inline-warn" hidden></p>
+          <button id="mobileOpenLetterBtn" type="button" class="btn-secondary" data-text="mobileOpenLetter">Zum Schreiben →</button>
+        </div>
+
+        <details id="letterDetails" class="card sub-card">
+          <summary data-text="letterDetailsSummary">Daten für Kündigungsschreiben (optional, lokal)</summary>
+          <div class="grid-2 details-grid">
+            <label class="field">
+              <span data-text="senderNameLabel">Absender (Name / Firma)</span>
+              <input id="senderName" type="text" size="1" autocomplete="name">
+            </label>
+            <label class="field">
+              <span data-text="senderAddrLabel">Absender-Adresse</span>
+              <input id="senderAddr" type="text" size="1" autocomplete="street-address">
+            </label>
+            <label class="field">
+              <span data-text="recipientNameLabel">Empfänger (Firma / Vermieter)</span>
+              <input id="recipientName" type="text" size="1" autocomplete="organization">
+            </label>
+            <label class="field">
+              <span data-text="recipientAddrLabel">Empfänger-Adresse</span>
+              <input id="recipientAddr" type="text" size="1" autocomplete="off">
+            </label>
+            <label class="field span-2">
+              <span data-text="contractRefLabel">Aktenzeichen / Top / Wohnung (optional)</span>
+              <input id="contractRef" type="text" size="1" autocomplete="off">
+            </label>
+          </div>
+        </details>
+
+        <div class="left-utility-row">
+          <button id="loadSampleBtn" type="button" class="btn-secondary" data-text="loadSample">Beispiel laden</button>
+          <button id="resetBtn" type="button" class="btn-ghost-danger" data-text="resetAll">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <section id="panelLetter" class="panel right-col" aria-labelledby="tabLetter">
+        <div class="card result-card">
+          <div class="result-top">
+            <div>
+              <span id="resDomainTag" class="domain-chip">AngG § 20 / ABGB § 1159</span>
+              <div id="resHeadline" class="hero-label">Beendigungsdatum</div>
+              <output id="resMainDate" class="hero-date tabular" dir="ltr">—</output>
+            </div>
+            <span id="resStatusBadge" class="status-badge is-valid">Fristgerecht</span>
+          </div>
+
+          <div class="metrics-row tabular">
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resNoticeDateLabel">Zugangsdatum</span>
+              <strong id="resNoticeDate" dir="ltr">—</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resEffectiveExitLabel">Vertragsende</span>
+              <strong id="resExitDate" dir="ltr">—</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resDurationLabel">Kündigungsfrist</span>
+              <strong id="resPeriod">—</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-k" data-text="resCountdownLabel">Vorlaufzeit</span>
+              <strong id="resCountdown" dir="ltr">—</strong>
+            </div>
+          </div>
+
+          <p id="resAlertBox" class="inline-warn" hidden></p>
+
+          <div id="anggTierWrap" class="tier-strip-wrap">
+            <div id="anggTierLabel" class="tier-caption"></div>
+            <div id="anggTierStrip" class="tier-strip tabular" aria-label="AngG Staffel"></div>
+          </div>
+
+          <div id="mrgMilestoneWrap" class="milestone-wrap" hidden>
+            <div class="milestone-grid tabular">
+              <div class="mile-item">
+                <span data-text="mrgMilestoneStart">Mietbeginn</span>
+                <strong id="mileStart" dir="ltr">—</strong>
+              </div>
+              <div class="mile-item">
+                <span data-text="mrgMilestoneLock">1 J. Bindung endet</span>
+                <strong id="mileLock" dir="ltr">—</strong>
+              </div>
+              <div class="mile-item">
+                <span data-text="mrgMilestoneExit">Frühester Auszug</span>
+                <strong id="mileExit" dir="ltr">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <p id="disclaimerInline" class="disclaimer"></p>
+        </div>
+
+        <div class="card preview-card">
+          <div class="preview-toolbar">
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span data-text="printBtn">Drucken / PDF</span>
+            </button>
+            <button id="copyLetterBtn" type="button" class="btn-secondary">
+              <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copyLetterBtn">Schreiben kopieren</span>
+            </button>
+          </div>
+
+          <article id="letterSheet" class="letter-sheet" lang="de" dir="ltr">
+            <div class="letter-sender">
+              <strong id="docSenderName"></strong>
+              <span id="docSenderAddr"></span>
+            </div>
+            <div class="letter-recipient">
+              <strong id="docRecipientName"></strong>
+              <span id="docRecipientAddr"></span>
+            </div>
+            <div id="docPlaceDate" class="letter-date tabular"></div>
+            <h2 id="docSubject" class="letter-subject"></h2>
+            <div id="docBody" class="letter-body"></div>
+            <div class="letter-sign">
+              <p id="docClosing"></p>
+              <div class="sign-line"></div>
+              <p id="docSignName" class="sign-name"></p>
+            </div>
+            <div id="docReceipt" class="letter-receipt"></div>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
     <div class="lang-row">
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <button id="share" type="button" data-text="share">Share tool</button>
+
+    <div class="guide-box">
+      <h3 data-text="guideTitle">Austrian Legal Quick Guide</h3>
+      <p id="guideSec1"></p>
+      <p id="guideSec2"></p>
+      <p id="guideSec3"></p>
+    </div>
+
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -146,665 +1228,267 @@ const RELEASE = 'v001';
 <script>
 'use strict';
 
+// (A) Region-locked AT tool: full UI in German (de) and English (en); other languages fall back to en.
 const messages = {
+  "de": {
+    "name": "Deutsch",
+    "appTitle": "AT Kündigung",
+    "regionTag": "Österreich (AngG & MRG)",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe & Einstellungen",
+    "close": "Schließen",
+    "share": "Tool teilen",
+    "shareDone": "Link und Kurzinfo geteilt.",
+    "shareCopied": "Tool-Link in die Zwischenablage kopiert.",
+    "shareFailed": "Teilen oder Kopieren nicht möglich.",
+    "shareSummary": "AT Kündigungsrechner — Kündigungsfristen nach AngG (§ 20) & MRG (§ 29) berechnen und Kündigungsschreiben drucken. 100 % lokal & offline.",
+    "lawReviewWarning": "Hinweis: Das Prüfdatum ({date}) dieses Rechtsstands ist überschritten. Bitte aktuelle Fassung im RIS prüfen; die lokale Berechnung bleibt offen.",
+    "tabJob": "AngG Job",
+    "tabMrg": "MRG Miete",
+    "tabLetter": "Schreiben",
+    "modeJobTitle": "Dienstverhältnis (AngG / ABGB)",
+    "modeMrgTitle": "Wohnungsmiete (MRG § 29)",
+    "roleLabel": "Kündigende Partei",
+    "roleEmployer": "Arbeitgeber (6W–5M)",
+    "roleEmployee": "Arbeitnehmer (1M)",
+    "directionLabel": "Berechnungsrichtung",
+    "dirForward": "Ab Zugang → Enddatum",
+    "dirReverse": "Wunsch-Ende → Frist",
+    "entryDateLabel": "Eintrittsdatum",
+    "noticeDateLabel": "Zugangsdatum (Einlangen)",
+    "targetDateLabel": "Gewünschtes Enddatum",
+    "termRuleLabel": "Kündigungstermin (AG)",
+    "termQuarter": "Quartalsende (gesetzl. § 20 Abs. 2)",
+    "term15thOrEnd": "15. oder Monatsletzter (vertragl. § 20 Abs. 3)",
+    "anggExceptions": "Sonderfälle & Vertragsoptionen",
+    "probationToggle": "Probemonat (§ 19 Abs. 2 AngG: jederzeit fristlos)",
+    "empMonthsLabel": "Vereinbarte AN-Frist (Standard: 1 Mon.)",
+    "empMonths1": "1 Monat (gesetzl. § 20 Abs. 4)",
+    "empMonths2": "2 Monate (vertragl.)",
+    "empMonths3": "3 Monate (vertragl.)",
+    "empMonths6": "6 Monate (max. zulässig)",
+    "tenureReadout": "Dienstzeit: {years} J. → Stufe {tier}",
+    "leaseModeLabel": "Mietvertragsart",
+    "leaseFixedMrg": "Befristet (MRG § 29 · 1J + 3M)",
+    "leaseOpenMrg": "Unbefristet (MRG · 3M)",
+    "leaseAbgb": "Ausnahme ABGB § 1116 (1M)",
+    "leaseStartLabel": "Mietbeginn (Vertragsstart)",
+    "mrgNoticeLabel": "Geplanter Zugang der Kündigung",
+    "mrgTargetLabel": "Gewünschter Auszugstermin",
+    "mrgLockSummary": "1-Jahres-Bindung endet: {lockEnd} · Frühester Auszug: {earliestExit}",
+    "letterDetailsSummary": "Daten für Kündigungsschreiben (optional, lokal)",
+    "senderNameLabel": "Absender (Name / Firma)",
+    "senderAddrLabel": "Absender-Adresse",
+    "recipientNameLabel": "Empfänger (Firma / Vermieter)",
+    "recipientAddrLabel": "Empfänger-Adresse",
+    "contractRefLabel": "Aktenzeichen / Top / Wohnung (optional)",
+    "senderNamePh": "Max Mustermann",
+    "senderAddrPh": "Musterstraße 12, 1010 Wien",
+    "recipientNamePh": "Muster Immobilien GmbH",
+    "recipientAddrPh": "Ringstraße 8, 1010 Wien",
+    "contractRefPh": "z. B. Top 14 / Personalnr. 402",
+    "loadSample": "Beispiel laden",
+    "resetAll": "Zurücksetzen",
+    "sampleLoaded": "Wiener Beispieldaten geladen.",
+    "resetDone": "Eingaben zurückgesetzt.",
+    "undo": "Rückgängig",
+    "restored": "Wiederhergestellt.",
+    "resDomainAngg": "AngG § 20 / ABGB § 1159",
+    "resDomainMrg": "MRG § 29 Wohnungsmiete",
+    "resExitHeadline": "Beendigungsdatum",
+    "resLatestNoticeHeadline": "Spätester Zugang beim Empfänger",
+    "resEffectiveExitLabel": "Vertragsende",
+    "resNoticeDateLabel": "Zugangsdatum",
+    "resDurationLabel": "Kündigungsfrist",
+    "resCountdownLabel": "Vorlaufzeit",
+    "resTermQuarter": "Quartalsende",
+    "resTerm15OrEnd": "15. / Monatsletzter",
+    "resTermMonthEnd": "Monatsletzter",
+    "resTermImmediate": "Fristlos (Probemonat)",
+    "daysCount": "{days} Tage",
+    "weeksLabel": "{n} Wochen",
+    "monthsLabel": "{n} Monat(e)",
+    "badgeValid": "Fristgerecht",
+    "badgeLockIn": "1J-Bindung beachten",
+    "badgeProbation": "Probemonat",
+    "badgeAdjusted": "Termin angepasst",
+    "warnLockInForward": "Hinweis § 29 Abs. 2 MRG: Ein Zugang vor Ablauf des ersten Mietjahres ({lockEnd}) greift noch nicht. Frühestmöglicher Auszug ist {exit}.",
+    "warnLockInReverse": "Hinweis § 29 Abs. 2 MRG: Vor Ablauf der 1-jährigen Bindung ({lockEnd}) + 3 Monate Frist ist ein Auszug erst zum {exit} möglich.",
+    "warnTargetSnapped": "Hinweis: Das gewählte Datum ist kein zulässiger Kündigungstermin; nächstmöglicher Termin ist der {exit}.",
+    "mobileOpenLetter": "Zum Schreiben →",
+    "tierHeader": "AngG-Staffel (§ 20 Abs. 2): {years} vollendete Dienstjahre",
+    "mrgMilestoneStart": "Mietbeginn",
+    "mrgMilestoneLock": "1 J. Bindung endet",
+    "mrgMilestoneExit": "Frühester Auszug",
+    "disclaimer": "Nur zur lokalen Orientierung · Keine Rechtsberatung · Stand {year}: {authority}",
+    "printBtn": "Drucken / PDF",
+    "copyLetterBtn": "Schreiben kopieren",
+    "letterCopied": "Kündigungsschreiben kopiert.",
+    "copyFailed": "Kopieren fehlgeschlagen.",
+    "printToast": "Druckdialog geöffnet (A4-Format).",
+    "guideTitle": "Rechtliche Kurzinfo (Österreich)",
+    "guideSec1": "<strong>AngG § 20 &amp; ABGB § 1159:</strong> Arbeitgeber-Kündigungsfristen steigen mit den Dienstjahren (6 Wochen bis 5 Monate) standardmäßig zum Quartalsende (vertraglich oft 15. oder Monatsletzter). Arbeitnehmer kündigen mit 1 Monat Frist zum Monatsletzten.",
+    "guideSec2": "<strong>MRG § 29 Wohnungsmiete:</strong> Bei befristeten Mietverträgen im MRG gilt eine zwingende 1-Jahres-Bindung. Danach kann der Mieter schriftlich mit 3 Monaten Frist jeweils zum Monatsletzten kündigen (frühester Auszug nach 16 Monaten). Entscheidend ist das Einlangen (Zugang), nicht der Poststempel.",
+    "guideSec3": "<strong>Datenschutz &amp; Haftungsausschluss:</strong> Alle Berechnungen und Schreiben bleiben zu 100 % lokal in Ihrem Browser. Dieses Werkzeug dient ausschließlich zur unverbindlichen Orientierung und ersetzt keine arbeits- oder mietrechtliche Beratung (z. B. Arbeiterkammer / Mietervereinigung). Basis: {year}, {authority}.",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version in einem neuen Tab mit eigenen Einstellungen oder lade die HTML-Datei herunter.",
+    "openPast": "Öffnen",
+    "savePast": "Laden",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Zum Laden mit dem Internet verbinden und erneut öffnen.",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "In Chrome Menü ⋮ öffnen und Installieren oder Zum Startbildschirm hinzufügen wählen.",
+    "download": "Offline-HTML herunterladen",
+    "browserUpdates": "Der Browser prüft beim Öffnen automatisch auf Aktualisierungen.",
+    "updates": "Tippe für installierte Apps auf „Nach Updates suchen & installieren“. Die neue Version gilt beim nächsten Start.",
+    "downloadHelp": "Speichert die aktuelle Version als einzelne Offline-HTML-Datei. Diese Datei aktualisiert sich nicht selbst.",
+    "fixedVersion": "Diese Offline-HTML-Datei aktualisiert sich nie von selbst, auch nicht online. Für neuere Versionen erneut herunterladen.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir dieses kleine Werkzeug den Alltag erleichtert, bringt es dir Taiwan vielleicht ein Stück näher.",
+    "moreApps": "Weitere Apps von TaiOne ↗",
+    "moreAppsAria": "Weitere Apps von TaiOne (im neuen Tab)",
+    "feedback": "Problem melden / Vorschlag",
+    "checkUpdate": "Nach Updates suchen & installieren",
+    "checking": "Suche läuft…",
+    "latest": "Bereits aktuell.",
+    "updated": "Update gespeichert. Wird beim nächsten Öffnen aktiv.",
+    "updateFailed": "Update fehlgeschlagen. Online erneut versuchen."
+  },
   "en": {
     "name": "English",
+    "appTitle": "AT Notice & MRG",
+    "regionTag": "Austria (AngG & MRG)",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Settings",
+    "close": "Close",
+    "share": "Share tool",
+    "shareDone": "Link and summary shared.",
+    "shareCopied": "Tool link copied to clipboard.",
+    "shareFailed": "Unable to share or copy link.",
+    "shareSummary": "AT Notice & MRG Lease — Calculate Austrian AngG (§ 20) job notice and MRG (§ 29) apartment exit dates and print a German notice letter. 100% local & offline.",
+    "lawReviewWarning": "Notice: The review date ({date}) for these statutory rules has passed. Please verify against the latest RIS Austria publication; local calculation remains open.",
+    "tabJob": "AngG Job",
+    "tabMrg": "MRG Lease",
+    "tabLetter": "Letter",
+    "modeJobTitle": "Employment Notice (AngG / ABGB)",
+    "modeMrgTitle": "Apartment Lease (MRG § 29)",
+    "roleLabel": "Terminating party",
+    "roleEmployer": "Employer (6w–5m)",
+    "roleEmployee": "Employee (1m)",
+    "directionLabel": "Calculation mode",
+    "dirForward": "Notice date → End date",
+    "dirReverse": "Target exit → Deadline",
+    "entryDateLabel": "Employment start date",
+    "noticeDateLabel": "Notice receipt date (Zugang)",
+    "targetDateLabel": "Desired termination date",
+    "termRuleLabel": "Employer termination date rule",
+    "termQuarter": "Quarter-end (statutory § 20 (2))",
+    "term15thOrEnd": "15th or month-end (contractual § 20 (3))",
+    "anggExceptions": "Exceptions & contractual options",
+    "probationToggle": "Probation month (§ 19 (2) AngG: immediate)",
+    "empMonthsLabel": "Agreed employee notice (default: 1m)",
+    "empMonths1": "1 month (statutory § 20 (4))",
+    "empMonths2": "2 months (contractual)",
+    "empMonths3": "3 months (contractual)",
+    "empMonths6": "6 months (legal max)",
+    "tenureReadout": "Tenure: {years} yr(s) → Tier {tier}",
+    "leaseModeLabel": "Lease type",
+    "leaseFixedMrg": "Fixed-term (MRG § 29 · 1y + 3m)",
+    "leaseOpenMrg": "Open-ended (MRG · 3m)",
+    "leaseAbgb": "Exempt / ABGB § 1116 (1m)",
+    "leaseStartLabel": "Lease start date",
+    "mrgNoticeLabel": "Planned notice receipt date",
+    "mrgTargetLabel": "Desired move-out date",
+    "mrgLockSummary": "1-year lock-in ends: {lockEnd} · Earliest exit: {earliestExit}",
+    "letterDetailsSummary": "Formal letter parties (optional, local only)",
+    "senderNameLabel": "Sender (Name / Company)",
+    "senderAddrLabel": "Sender address",
+    "recipientNameLabel": "Recipient (Employer / Landlord)",
+    "recipientAddrLabel": "Recipient address",
+    "contractRefLabel": "Reference / Apt no. (optional)",
+    "senderNamePh": "Max Mustermann",
+    "senderAddrPh": "Musterstraße 12, 1010 Wien",
+    "recipientNamePh": "Muster Immobilien GmbH",
+    "recipientAddrPh": "Ringstraße 8, 1010 Wien",
+    "contractRefPh": "e.g. Apt 14 / Staff ID 402",
+    "loadSample": "Load example",
+    "resetAll": "Reset",
+    "sampleLoaded": "Vienna sample loaded.",
+    "resetDone": "Inputs reset.",
+    "undo": "Undo",
+    "restored": "Restored.",
+    "resDomainAngg": "AngG § 20 / ABGB § 1159",
+    "resDomainMrg": "MRG § 29 Residential Lease",
+    "resExitHeadline": "Effective end date",
+    "resLatestNoticeHeadline": "Latest notice receipt date",
+    "resEffectiveExitLabel": "End date",
+    "resNoticeDateLabel": "Receipt date",
+    "resDurationLabel": "Notice period",
+    "resCountdownLabel": "Lead time",
+    "resTermQuarter": "Quarter-end",
+    "resTerm15OrEnd": "15th / month-end",
+    "resTermMonthEnd": "Month-end",
+    "resTermImmediate": "Immediate (probation)",
+    "daysCount": "{days} days",
+    "weeksLabel": "{n} weeks",
+    "monthsLabel": "{n} month(s)",
+    "badgeValid": "Valid notice",
+    "badgeLockIn": "1y lock-in active",
+    "badgeProbation": "Probation",
+    "badgeAdjusted": "Date snapped",
+    "warnLockInForward": "MRG § 29 (2): Notice delivered before the 1-year lock-in ends ({lockEnd}) is premature. Earliest valid move-out is {exit}.",
+    "warnLockInReverse": "MRG § 29 (2): With the 1-year lock-in ({lockEnd}) plus 3 months notice, the earliest possible move-out is {exit}.",
+    "warnTargetSnapped": "Note: The selected date is not an allowed termination date; snapped to the next valid date ({exit}).",
+    "mobileOpenLetter": "View letter →",
+    "tierHeader": "AngG scale (§ 20 (2)): {years} completed years of service",
+    "mrgMilestoneStart": "Lease start",
+    "mrgMilestoneLock": "1y lock-in ends",
+    "mrgMilestoneExit": "Earliest exit",
+    "disclaimer": "For local calculation only · Not formal legal advice · {year} basis: {authority}",
+    "printBtn": "Print / PDF",
+    "copyLetterBtn": "Copy letter",
+    "letterCopied": "German notice letter copied.",
+    "copyFailed": "Copy failed.",
+    "printToast": "Print dialog opened (A4 format).",
+    "guideTitle": "Austrian Legal Quick Guide",
+    "guideSec1": "<strong>AngG § 20 &amp; ABGB § 1159:</strong> Employer notice scales by completed years of service (6 weeks up to 5 months), by default ending on a calendar quarter-end (contractually often the 15th or month-end). Employee notice defaults to 1 month to month-end.",
+    "guideSec2": "<strong>MRG § 29 Residential Lease:</strong> Fixed-term leases under MRG carry a mandatory 1-year minimum lock-in. Afterward, tenants may give written 3-month notice to the last day of any month (earliest move-out after 16 months). Receipt date (Zugang) controls, not postmark.",
+    "guideSec3": "<strong>Privacy &amp; Disclaimer:</strong> All calculations and letters stay 100% local in your browser. Provided for local reference only — not formal legal or tax advice. Seek qualified counsel (e.g. Arbeiterkammer / Mietervereinigung) for binding disputes. Basis: {year}, {authority}.",
     "pastTitle": "Version history",
     "pastCurrent": "Current version",
-    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file.",
     "openPast": "Open",
     "savePast": "Download",
     "pastAll": "Show all versions",
     "pastLoading": "Loading…",
     "pastEmpty": "No earlier versions available.",
     "pastUnavailable": "Connect to the internet and reopen version history to retry.",
-    "language": "Language",
-    "auto": "Automatic",
-    "help": "Help",
-    "close": "Close",
     "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
-    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen.",
     "download": "Download offline HTML",
     "browserUpdates": "Your browser checks for updates when you open this page.",
     "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
-    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "downloadHelp": "Save the current version as an offline HTML file. This file never updates automatically.",
     "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
     "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
-    "feedback": "Report issue / suggestion / wish",
     "moreApps": "More apps by TaiOne ↗",
     "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
-    "share": "Share",
-    "shareCopied": "Link copied.",
-    "shareFailed": "Unable to share or copy the link.",
-    "clear": "Clear",
+    "feedback": "Report issue / suggestion / wish",
     "checkUpdate": "Check for updates and install",
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online."
-  },
-  "zh-TW": {
-    "name": "繁體中文",
-    "pastTitle": "歷史版本",
-    "pastCurrent": "目前版本",
-    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
-    "openPast": "開啟",
-    "savePast": "下載",
-    "pastAll": "顯示全部版本",
-    "pastLoading": "載入中…",
-    "pastEmpty": "目前沒有可用的舊版。",
-    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
-    "language": "語言",
-    "auto": "自動偵測",
-    "help": "使用說明",
-    "close": "關閉",
-    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
-    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
-    "download": "下載離線版 HTML",
-    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
-    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
-    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
-    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
-    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
-    "feedback": "回報問題／建議／敲碗",
-    "moreApps": "查看 TaiOne 的其他應用程式 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
-    "share": "分享",
-    "shareCopied": "已複製連結。",
-    "shareFailed": "無法分享或複製連結。",
-    "clear": "清除",
-    "checkUpdate": "檢查更新並安裝",
-    "checking": "檢查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
-  },
-  "zh-CN": {
-    "name": "简体中文",
-    "pastTitle": "历史版本",
-    "pastCurrent": "当前版本",
-    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
-    "openPast": "打开",
-    "savePast": "下载",
-    "pastAll": "显示全部版本",
-    "pastLoading": "正在加载…",
-    "pastEmpty": "暂无可用的旧版。",
-    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
-    "language": "语言",
-    "auto": "自动检测",
-    "help": "使用说明",
-    "close": "关闭",
-    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
-    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
-    "download": "下载离线版 HTML",
-    "browserUpdates": "浏览器每次打开时自动检查并更新。",
-    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
-    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
-    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
-    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
-    "feedback": "反馈问题／建议／许愿",
-    "moreApps": "查看 TaiOne 的其他应用 ↗",
-    "moreAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
-    "share": "分享",
-    "shareCopied": "已复制链接。",
-    "shareFailed": "无法分享或复制链接。",
-    "clear": "清除",
-    "checkUpdate": "检查更新并安装",
-    "checking": "检查中…",
-    "latest": "已是最新版。",
-    "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
-  },
-  "ja": {
-    "name": "日本語",
-    "pastTitle": "バージョン履歴",
-    "pastCurrent": "現在のバージョン",
-    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
-    "openPast": "開く",
-    "savePast": "ダウンロード",
-    "pastAll": "すべてのバージョンを表示",
-    "pastLoading": "読み込み中…",
-    "pastEmpty": "利用できる旧版はありません。",
-    "pastUnavailable": "接続を確認して履歴を開き直してください。",
-    "language": "言語",
-    "auto": "自動",
-    "help": "使い方",
-    "close": "閉じる",
-    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
-    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
-    "download": "オフライン版 HTML を保存",
-    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
-    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
-    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
-    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
-    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
-    "feedback": "不具合報告・ご提案・リクエスト",
-    "moreApps": "TaiOne の他のアプリを見る ↗",
-    "moreAppsAria": "TaiOne の他のアプリを見る（新しいタブで開きます）",
-    "share": "共有",
-    "shareCopied": "リンクをコピーしました。",
-    "shareFailed": "リンクを共有またはコピーできませんでした。",
-    "clear": "クリア",
-    "checkUpdate": "更新を確認してインストール",
-    "checking": "確認中…",
-    "latest": "最新のバージョンです。",
-    "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
-  },
-  "ko": {
-    "name": "한국어",
-    "pastTitle": "버전 기록",
-    "pastCurrent": "현재 버전",
-    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
-    "openPast": "열기",
-    "savePast": "다운로드",
-    "pastAll": "모든 버전 표시",
-    "pastLoading": "불러오는 중…",
-    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
-    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
-    "language": "언어",
-    "auto": "자동",
-    "help": "도움말",
-    "close": "닫기",
-    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
-    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
-    "download": "오프라인 HTML 다운로드",
-    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
-    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
-    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
-    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
-    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
-    "feedback": "문제 신고 / 제안 / 새 앱 요청",
-    "moreApps": "TaiOne의 다른 앱 보기 ↗",
-    "moreAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
-    "share": "공유",
-    "shareCopied": "링크를 복사했습니다.",
-    "shareFailed": "링크를 공유하거나 복사할 수 없습니다.",
-    "clear": "초기화",
-    "checkUpdate": "업데이트 확인 및 설치",
-    "checking": "확인 중…",
-    "latest": "최신 버전입니다.",
-    "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
-  },
-  "es": {
-    "name": "Español",
-    "pastTitle": "Historial de versiones",
-    "pastCurrent": "Versión actual",
-    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
-    "openPast": "Abrir",
-    "savePast": "Descargar",
-    "pastAll": "Ver todas las versiones",
-    "pastLoading": "Cargando…",
-    "pastEmpty": "No hay versiones anteriores disponibles.",
-    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ayuda",
-    "close": "Cerrar",
-    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
-    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
-    "download": "Descargar HTML sin conexión",
-    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
-    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
-    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
-    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
-    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
-    "feedback": "Reportar problema / sugerencia / idea",
-    "moreApps": "Más apps de TaiOne ↗",
-    "moreAppsAria": "Más apps de TaiOne (se abre en una nueva pestaña)",
-    "share": "Compartir",
-    "shareCopied": "Enlace copiado.",
-    "shareFailed": "No se pudo compartir ni copiar el enlace.",
-    "clear": "Borrar",
-    "checkUpdate": "Buscar e instalar actualizaciones",
-    "checking": "Buscando…",
-    "latest": "Ya tienes la última versión.",
-    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
-  },
-  "pt": {
-    "name": "Português",
-    "pastTitle": "Histórico de versões",
-    "pastCurrent": "Versão atual",
-    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
-    "openPast": "Abrir",
-    "savePast": "Baixar",
-    "pastAll": "Ver todas as versões",
-    "pastLoading": "Carregando…",
-    "pastEmpty": "Não há versões anteriores disponíveis.",
-    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
-    "language": "Idioma",
-    "auto": "Automático",
-    "help": "Ajuda",
-    "close": "Fechar",
-    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
-    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
-    "download": "Baixar HTML para uso offline",
-    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
-    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
-    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
-    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
-    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
-    "feedback": "Relatar problema / sugestão / ideia",
-    "moreApps": "Mais apps de TaiOne ↗",
-    "moreAppsAria": "Mais apps de TaiOne (abre em uma nova aba)",
-    "share": "Compartilhar",
-    "shareCopied": "Link copiado.",
-    "shareFailed": "Não foi possível compartilhar ou copiar o link.",
-    "clear": "Limpar",
-    "checkUpdate": "Verificar e instalar atualizações",
-    "checking": "Verificando…",
-    "latest": "Você já tem a versão mais recente.",
-    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
-  },
-  "fr": {
-    "name": "Français",
-    "pastTitle": "Historique des versions",
-    "pastCurrent": "Version actuelle",
-    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
-    "openPast": "Ouvrir",
-    "savePast": "Télécharger",
-    "pastAll": "Voir toutes les versions",
-    "pastLoading": "Chargement…",
-    "pastEmpty": "Aucune version antérieure disponible.",
-    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
-    "language": "Langue",
-    "auto": "Automatique",
-    "help": "Aide",
-    "close": "Fermer",
-    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
-    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
-    "download": "Télécharger le fichier HTML hors ligne",
-    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
-    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
-    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
-    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
-    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
-    "feedback": "Signaler un bug / suggestion / idée",
-    "moreApps": "Plus d’apps de TaiOne ↗",
-    "moreAppsAria": "Plus d’apps de TaiOne (s’ouvre dans un nouvel onglet)",
-    "share": "Partager",
-    "shareCopied": "Lien copié.",
-    "shareFailed": "Impossible de partager ou de copier le lien.",
-    "clear": "Effacer",
-    "checkUpdate": "Rechercher et installer les mises à jour",
-    "checking": "Vérification…",
-    "latest": "La version est à jour.",
-    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
-  },
-  "de": {
-    "name": "Deutsch",
-    "pastTitle": "Versionsverlauf",
-    "pastCurrent": "Aktuelle Version",
-    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
-    "openPast": "Öffnen",
-    "savePast": "Herunterladen",
-    "pastAll": "Alle Versionen anzeigen",
-    "pastLoading": "Wird geladen…",
-    "pastEmpty": "Keine älteren Versionen verfügbar.",
-    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
-    "language": "Sprache",
-    "auto": "Automatisch",
-    "help": "Hilfe",
-    "close": "Schließen",
-    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
-    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
-    "download": "HTML für die Offline-Nutzung laden",
-    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
-    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
-    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
-    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
-    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
-    "feedback": "Problem melden / Vorschlag / Wunsch",
-    "moreApps": "Weitere Apps von TaiOne ↗",
-    "moreAppsAria": "Weitere Apps von TaiOne (öffnet in einem neuen Tab)",
-    "share": "Teilen",
-    "shareCopied": "Link kopiert.",
-    "shareFailed": "Link konnte nicht geteilt oder kopiert werden.",
-    "clear": "Löschen",
-    "checkUpdate": "Updates suchen und installieren",
-    "checking": "Suche läuft…",
-    "latest": "Die Version ist aktuell.",
-    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
-  },
-  "it": {
-    "name": "Italiano",
-    "pastTitle": "Cronologia versioni",
-    "pastCurrent": "Versione attuale",
-    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
-    "openPast": "Apri",
-    "savePast": "Scarica",
-    "pastAll": "Mostra tutte le versioni",
-    "pastLoading": "Caricamento…",
-    "pastEmpty": "Nessuna versione precedente disponibile.",
-    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
-    "language": "Lingua",
-    "auto": "Automatica",
-    "help": "Guida",
-    "close": "Chiudi",
-    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
-    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
-    "download": "Scarica HTML per l’uso offline",
-    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
-    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
-    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
-    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
-    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
-    "feedback": "Segnala problema / suggerimento / idea",
-    "moreApps": "Altre app di TaiOne ↗",
-    "moreAppsAria": "Altre app di TaiOne (si apre in una nuova scheda)",
-    "share": "Condividi",
-    "shareCopied": "Link copiato.",
-    "shareFailed": "Impossibile condividere o copiare il link.",
-    "clear": "Azzera",
-    "checkUpdate": "Cerca e installa aggiornamenti",
-    "checking": "Verifica in corso…",
-    "latest": "Hai già la versione più recente.",
-    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
-  },
-  "ru": {
-    "name": "Русский",
-    "pastTitle": "История версий",
-    "pastCurrent": "Текущая версия",
-    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
-    "openPast": "Открыть",
-    "savePast": "Скачать",
-    "pastAll": "Все версии",
-    "pastLoading": "Загрузка…",
-    "pastEmpty": "Нет доступных предыдущих версий.",
-    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
-    "language": "Язык",
-    "auto": "Автоматически",
-    "help": "Справка",
-    "close": "Закрыть",
-    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
-    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
-    "download": "Скачать HTML для работы офлайн",
-    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
-    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
-    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
-    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
-    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
-    "feedback": "Сообщить о проблеме / идея / пожелание",
-    "moreApps": "Другие приложения TaiOne ↗",
-    "moreAppsAria": "Другие приложения TaiOne (откроется в новой вкладке)",
-    "share": "Поделиться",
-    "shareCopied": "Ссылка скопирована.",
-    "shareFailed": "Не удалось поделиться или скопировать ссылку.",
-    "clear": "Сброс",
-    "checkUpdate": "Проверить и установить обновления",
-    "checking": "Проверка…",
-    "latest": "У вас последняя версия.",
-    "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
-  },
-  "tr": {
-    "name": "Türkçe",
-    "pastTitle": "Sürüm geçmişi",
-    "pastCurrent": "Geçerli sürüm",
-    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
-    "openPast": "Aç",
-    "savePast": "İndir",
-    "pastAll": "Tüm sürümleri göster",
-    "pastLoading": "Yükleniyor…",
-    "pastEmpty": "Önceki sürüm yok.",
-    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
-    "language": "Dil",
-    "auto": "Otomatik",
-    "help": "Yardım",
-    "close": "Kapat",
-    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
-    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
-    "download": "Çevrimdışı HTML dosyasını indir",
-    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
-    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
-    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
-    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
-    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
-    "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
-    "moreApps": "TaiOne’un diğer uygulamaları ↗",
-    "moreAppsAria": "TaiOne’un diğer uygulamaları (yeni sekmede açılır)",
-    "share": "Paylaş",
-    "shareCopied": "Bağlantı kopyalandı.",
-    "shareFailed": "Bağlantı paylaşılamadı veya kopyalanamadı.",
-    "clear": "Sıfırla",
-    "checkUpdate": "Güncellemeleri denetle ve yükle",
-    "checking": "Kontrol ediliyor…",
-    "latest": "Sürüm güncel.",
-    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
-  },
-  "ar": {
-    "name": "العربية",
-    "pastTitle": "سجل الإصدارات",
-    "pastCurrent": "الإصدار الحالي",
-    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
-    "openPast": "فتح",
-    "savePast": "تنزيل",
-    "pastAll": "عرض كل الإصدارات",
-    "pastLoading": "جارٍ التحميل…",
-    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
-    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
-    "language": "اللغة",
-    "auto": "تلقائي",
-    "help": "المساعدة",
-    "close": "إغلاق",
-    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
-    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
-    "download": "تنزيل ملف HTML للعمل دون اتصال",
-    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
-    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
-    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
-    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
-    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
-    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
-    "moreApps": "المزيد من تطبيقات TaiOne ↗",
-    "moreAppsAria": "المزيد من تطبيقات TaiOne (يُفتح في علامة تبويب جديدة)",
-    "share": "مشاركة",
-    "shareCopied": "تم نسخ الرابط.",
-    "shareFailed": "تعذّرت مشاركة الرابط أو نسخه.",
-    "clear": "مسح",
-    "checkUpdate": "التحقق من التحديثات وتثبيتها",
-    "checking": "جارٍ التحقّق…",
-    "latest": "لديك أحدث إصدار.",
-    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
-  },
-  "hi": {
-    "name": "हिन्दी",
-    "pastTitle": "संस्करण इतिहास",
-    "pastCurrent": "मौजूदा संस्करण",
-    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
-    "openPast": "खोलें",
-    "savePast": "डाउनलोड करें",
-    "pastAll": "सभी संस्करण दिखाएँ",
-    "pastLoading": "लोड हो रहा है…",
-    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
-    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
-    "language": "भाषा",
-    "auto": "स्वचालित",
-    "help": "सहायता",
-    "close": "बंद करें",
-    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
-    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
-    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
-    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
-    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
-    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
-    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
-    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
-    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
-    "moreApps": "TaiOne के अन्य ऐप ↗",
-    "moreAppsAria": "TaiOne के अन्य ऐप (नए टैब में खुलेगा)",
-    "share": "शेयर करें",
-    "shareCopied": "लिंक कॉपी किया गया।",
-    "shareFailed": "लिंक शेयर या कॉपी नहीं किया जा सका।",
-    "clear": "रीसेट",
-    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
-    "checking": "जाँच जारी है…",
-    "latest": "आपके पास नवीनतम संस्करण है।",
-    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
-  },
-  "bn": {
-    "name": "বাংলা",
-    "pastTitle": "সংস্করণের ইতিহাস",
-    "pastCurrent": "বর্তমান সংস্করণ",
-    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
-    "openPast": "খুলুন",
-    "savePast": "ডাউনলোড",
-    "pastAll": "সব সংস্করণ দেখুন",
-    "pastLoading": "লোড হচ্ছে…",
-    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
-    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
-    "language": "ভাষা",
-    "auto": "স্বয়ংক্রিয়",
-    "help": "সহায়তা",
-    "close": "বন্ধ করুন",
-    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
-    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
-    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
-    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
-    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
-    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
-    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
-    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
-    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
-    "moreApps": "TaiOne-এর অন্যান্য অ্যাপ ↗",
-    "moreAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাবে খুলবে)",
-    "share": "শেয়ার করুন",
-    "shareCopied": "লিঙ্ক কপি হয়েছে।",
-    "shareFailed": "লিঙ্ক শেয়ার বা কপি করা যায়নি।",
-    "clear": "মুছুন",
-    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
-    "checking": "যাচাই চলছে…",
-    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
-    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
-  },
-  "id": {
-    "name": "Bahasa Indonesia",
-    "pastTitle": "Riwayat versi",
-    "pastCurrent": "Versi saat ini",
-    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
-    "openPast": "Buka",
-    "savePast": "Unduh",
-    "pastAll": "Tampilkan semua versi",
-    "pastLoading": "Memuat…",
-    "pastEmpty": "Belum ada versi sebelumnya.",
-    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
-    "language": "Bahasa",
-    "auto": "Otomatis",
-    "help": "Bantuan",
-    "close": "Tutup",
-    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
-    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
-    "download": "Unduh HTML untuk penggunaan offline",
-    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
-    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
-    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
-    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
-    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
-    "feedback": "Laporkan masalah / saran / ide aplikasi",
-    "moreApps": "Aplikasi TaiOne lainnya ↗",
-    "moreAppsAria": "Aplikasi TaiOne lainnya (terbuka di tab baru)",
-    "share": "Bagikan",
-    "shareCopied": "Tautan disalin.",
-    "shareFailed": "Tidak dapat membagikan atau menyalin tautan.",
-    "clear": "Hapus",
-    "checkUpdate": "Periksa dan instal pembaruan",
-    "checking": "Memeriksa…",
-    "latest": "Versi sudah terbaru.",
-    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
-  },
-  "vi": {
-    "name": "Tiếng Việt",
-    "pastTitle": "Lịch sử phiên bản",
-    "pastCurrent": "Phiên bản hiện tại",
-    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
-    "openPast": "Mở",
-    "savePast": "Tải xuống",
-    "pastAll": "Hiện tất cả phiên bản",
-    "pastLoading": "Đang tải…",
-    "pastEmpty": "Chưa có phiên bản cũ.",
-    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
-    "language": "Ngôn ngữ",
-    "auto": "Tự động",
-    "help": "Hướng dẫn",
-    "close": "Đóng",
-    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
-    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
-    "download": "Tải tệp HTML dùng ngoại tuyến",
-    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
-    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
-    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
-    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
-    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
-    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
-    "moreApps": "Ứng dụng khác của TaiOne ↗",
-    "moreAppsAria": "Ứng dụng khác của TaiOne (mở trong thẻ mới)",
-    "share": "Chia sẻ",
-    "shareCopied": "Đã sao chép liên kết.",
-    "shareFailed": "Không thể chia sẻ hoặc sao chép liên kết.",
-    "clear": "Xóa",
-    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
-    "checking": "Đang kiểm tra…",
-    "latest": "Bạn đang dùng phiên bản mới nhất.",
-    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
-  },
-  "th": {
-    "name": "ไทย",
-    "pastTitle": "ประวัติเวอร์ชัน",
-    "pastCurrent": "เวอร์ชันปัจจุบัน",
-    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
-    "openPast": "เปิด",
-    "savePast": "ดาวน์โหลด",
-    "pastAll": "แสดงทุกเวอร์ชัน",
-    "pastLoading": "กำลังโหลด…",
-    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
-    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
-    "language": "ภาษา",
-    "auto": "อัตโนมัติ",
-    "help": "วิธีใช้",
-    "close": "ปิด",
-    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
-    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
-    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
-    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
-    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
-    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
-    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
-    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
-    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
-    "moreApps": "แอปอื่น ๆ ของ TaiOne ↗",
-    "moreAppsAria": "แอปอื่น ๆ ของ TaiOne (เปิดในแท็บใหม่)",
-    "share": "แชร์",
-    "shareCopied": "คัดลอกลิงก์แล้ว",
-    "shareFailed": "ไม่สามารถแชร์หรือคัดลอกลิงก์ได้",
-    "clear": "ล้าง",
-    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
-    "checking": "กำลังตรวจสอบ…",
-    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
-    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
   }
 };
 
 function matchLanguage(tag) {
   if (!tag) return;
-  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
-  if (base === 'zh') {
-    if (parts.includes('hant')) return 'zh-TW';
-    if (parts.includes('hans')) return 'zh-CN';
-    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
-  }
+  const [base] = tag.toLowerCase().replaceAll('_', '-').split('-');
   if (Object.hasOwn(messages, base)) return base;
 }
 
@@ -818,115 +1502,1041 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'at-kuendigung.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(() => {
+  const LAW_META = Object.freeze({
+    region: 'AT',
+    taxYear: '2025-2026',
+    effectiveFrom: '2025-01-01',
+    reviewDue: '2027-01-01',
+    authority: 'RIS Austria (AngG § 20 / ABGB § 1159 / MRG § 29)',
+    officialUrl: 'https://www.ris.bka.gv.at/'
+  });
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'at-kuendigung', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  const ANGG_TIERS = Object.freeze([
+    Object.freeze({ id: 't0', minYears: 0, maxYears: 1, weeks: 6, months: 0, labelDe: '6 Wochen', labelEn: '6 weeks', rangeDe: '< 2 Jahre', rangeEn: '< 2 years' }),
+    Object.freeze({ id: 't1', minYears: 2, maxYears: 4, weeks: 0, months: 2, labelDe: '2 Monate', labelEn: '2 months', rangeDe: 'ab 2 Jahren', rangeEn: '2–4 years' }),
+    Object.freeze({ id: 't2', minYears: 5, maxYears: 14, weeks: 0, months: 3, labelDe: '3 Monate', labelEn: '3 months', rangeDe: 'ab 5 Jahren', rangeEn: '5–14 years' }),
+    Object.freeze({ id: 't3', minYears: 15, maxYears: 24, weeks: 0, months: 4, labelDe: '4 Monate', labelEn: '4 months', rangeDe: 'ab 15 Jahren', rangeEn: '15–24 years' }),
+    Object.freeze({ id: 't4', minYears: 25, maxYears: 999, weeks: 0, months: 5, labelDe: '5 Monate', labelEn: '5 months', rangeDe: 'ab 25 Jahren', rangeEn: '25+ years' })
+  ]);
+
+  const MS_PER_DAY = 86400000;
+
+  function parseISODate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? '').trim());
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    const utc = new Date(Date.UTC(y, mo - 1, d));
+    if (utc.getUTCFullYear() !== y || utc.getUTCMonth() + 1 !== mo || utc.getUTCDate() !== d) return null;
+    return { y, m: mo, d };
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  function formatISOParts(y, m, d) {
+    return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+
+  function toUTCms(iso) {
+    const p = parseISODate(iso);
+    if (!p) return NaN;
+    return Date.UTC(p.y, p.m - 1, p.d);
+  }
+
+  function fromUTCms(ms) {
+    const d = new Date(ms);
+    return formatISOParts(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  }
+
+  function lastDayOfMonth(y, m) {
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  function addDaysUTC(iso, days) {
+    const ms = toUTCms(iso);
+    if (!Number.isFinite(ms)) return null;
+    return fromUTCms(ms + Math.trunc(days) * MS_PER_DAY);
+  }
+
+  function addMonthsClampedUTC(iso, months) {
+    const p = parseISODate(iso);
+    if (!p) return null;
+    const total = p.y * 12 + (p.m - 1) + Math.trunc(months);
+    const ny = Math.floor(total / 12);
+    const nm = ((total % 12) + 12) % 12 + 1;
+    const nd = Math.min(p.d, lastDayOfMonth(ny, nm));
+    return formatISOParts(ny, nm, nd);
+  }
+
+  function diffDaysUTC(startIso, endIso) {
+    const a = toUTCms(startIso);
+    const b = toUTCms(endIso);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+    return Math.round((b - a) / MS_PER_DAY);
+  }
+
+  function formatATDate(iso) {
+    const p = parseISODate(iso);
+    if (!p) return String(iso ?? '');
+    return `${String(p.d).padStart(2, '0')}.${String(p.m).padStart(2, '0')}.${String(p.y).padStart(4, '0')}`;
+  }
+
+  function completedYearsBetween(startIso, refIso) {
+    const s = parseISODate(startIso);
+    const r = parseISODate(refIso);
+    if (!s || !r) return 0;
+    if (toUTCms(refIso) <= toUTCms(startIso)) return 0;
+    let years = r.y - s.y;
+    if (r.m < s.m || (r.m === s.m && r.d < s.d)) {
+      years -= 1;
+    }
+    return Math.max(0, years);
+  }
+
+  function getAnggEmployerTier(tenureYears) {
+    const yrs = Math.max(0, Math.floor(Number(tenureYears) || 0));
+    for (let i = ANGG_TIERS.length - 1; i >= 0; i--) {
+      if (yrs >= ANGG_TIERS[i].minYears) return ANGG_TIERS[i];
+    }
+    return ANGG_TIERS[0];
+  }
+
+  function nextAllowedTerminationDate(minIso, termRule) {
+    const p = parseISODate(minIso);
+    if (!p) return null;
+    if (termRule === 'quarter') {
+      const qMonths = [3, 6, 9, 12];
+      for (const qm of qMonths) {
+        const qd = lastDayOfMonth(p.y, qm);
+        const cand = formatISOParts(p.y, qm, qd);
+        if (cand >= minIso) return cand;
+      }
+      return formatISOParts(p.y + 1, 3, 31);
+    }
+    if (termRule === '15th_or_month_end') {
+      if (p.d <= 15) return formatISOParts(p.y, p.m, 15);
+      return formatISOParts(p.y, p.m, lastDayOfMonth(p.y, p.m));
+    }
+    // Default: month_end
+    return formatISOParts(p.y, p.m, lastDayOfMonth(p.y, p.m));
+  }
+
+  function advanceByPeriod(iso, weeks, months) {
+    if (weeks > 0) return addDaysUTC(iso, weeks * 7);
+    if (months > 0) return addMonthsClampedUTC(iso, months);
+    return iso;
+  }
+
+  function latestNoticeForTargetDate(targetIso, weeks, months) {
+    if (!parseISODate(targetIso)) return null;
+    if (weeks > 0) return addDaysUTC(targetIso, -weeks * 7);
+    if (months > 0) {
+      let cand = addMonthsClampedUTC(targetIso, -months);
+      // Step forward up to 3 days to account for month-end clamping under § 902 Abs. 2 ABGB.
+      for (let i = 0; i < 4; i++) {
+        const next = addDaysUTC(cand, 1);
+        const projected = addMonthsClampedUTC(next, months);
+        if (projected && projected <= targetIso) cand = next;
+        else break;
+      }
+      return cand;
+    }
+    return targetIso;
+  }
+
+  function computeAnggNotice(opts) {
+    const role = opts?.role === 'employee' ? 'employee' : 'employer';
+    const direction = opts?.direction === 'reverse' ? 'reverse' : 'forward';
+    const probation = Boolean(opts?.probation);
+    const refDate = parseISODate(opts?.refDate) ? opts.refDate : '2026-06-01';
+    const entryDate = parseISODate(opts?.entryDate) ? opts.entryDate : '2023-01-01';
+
+    let termRule = 'month_end';
+    if (role === 'employer') {
+      termRule = opts?.employerTerm === '15th_or_month_end' ? '15th_or_month_end' : 'quarter';
+    }
+
+    const tenureYears = completedYearsBetween(entryDate, refDate);
+    let weeks = 0;
+    let months = 1;
+    let tierId = 'employee_1m';
+
+    if (probation) {
+      weeks = 0;
+      months = 0;
+      tierId = 'probation';
+    } else if (role === 'employer') {
+      const tier = getAnggEmployerTier(tenureYears);
+      weeks = tier.weeks;
+      months = tier.months;
+      tierId = tier.id;
+    } else {
+      const customMonths = Number(opts?.employeeMonths);
+      months = Number.isInteger(customMonths) && customMonths >= 1 && customMonths <= 6 ? customMonths : 1;
+      tierId = months === 1 ? 'employee_1m' : 'employee_custom';
+    }
+
+    if (direction === 'forward') {
+      const noticeDate = refDate;
+      let exitDate;
+      if (probation) {
+        exitDate = noticeDate;
+      } else {
+        const rawEnd = advanceByPeriod(noticeDate, weeks, months);
+        exitDate = nextAllowedTerminationDate(rawEnd, termRule);
+      }
+      const totalWaitDays = diffDaysUTC(noticeDate, exitDate);
+      return {
+        domain: 'angg',
+        role,
+        direction,
+        probation,
+        termRule,
+        entryDate,
+        tenureYears,
+        tierId,
+        weeks,
+        months,
+        noticeDate,
+        exitDate,
+        targetAdjusted: false,
+        totalWaitDays
+      };
+    }
+
+    // Reverse: target exit date -> valid exit date & latest notice receipt date
+    const requestedTarget = refDate;
+    const validExitDate = probation ? requestedTarget : nextAllowedTerminationDate(requestedTarget, termRule);
+    const targetAdjusted = validExitDate !== requestedTarget;
+    const latestNoticeDate = probation ? validExitDate : latestNoticeForTargetDate(validExitDate, weeks, months);
+    const totalWaitDays = diffDaysUTC(latestNoticeDate, validExitDate);
+
+    return {
+      domain: 'angg',
+      role,
+      direction,
+      probation,
+      termRule,
+      entryDate,
+      tenureYears,
+      tierId,
+      weeks,
+      months,
+      noticeDate: latestNoticeDate,
+      exitDate: validExitDate,
+      requestedTarget,
+      targetAdjusted,
+      totalWaitDays
+    };
+  }
+
+  function computeMrgNotice(opts) {
+    const leaseMode = ['fixed_mrg', 'open_mrg', 'abgb'].includes(opts?.leaseMode) ? opts.leaseMode : 'fixed_mrg';
+    const direction = opts?.direction === 'reverse' ? 'reverse' : 'forward';
+    const leaseStart = parseISODate(opts?.leaseStart) ? opts.leaseStart : '2025-01-01';
+    const refDate = parseISODate(opts?.refDate) ? opts.refDate : '2026-06-01';
+    const months = leaseMode === 'abgb' ? 1 : 3;
+
+    // § 29 Abs. 2 MRG: 1 full year must elapse before tenant may give 3-month notice to month-end.
+    const lockInEndDate = addMonthsClampedUTC(leaseStart, 12);
+    const earliestExitDate = leaseMode === 'fixed_mrg'
+      ? nextAllowedTerminationDate(addMonthsClampedUTC(lockInEndDate, 3), 'month_end')
+      : nextAllowedTerminationDate(addMonthsClampedUTC(leaseStart, months), 'month_end');
+
+    if (direction === 'forward') {
+      const noticeDate = refDate;
+      const inLockIn = leaseMode === 'fixed_mrg' && noticeDate < lockInEndDate;
+      const effectiveNotice = inLockIn ? lockInEndDate : noticeDate;
+      const rawEnd = addMonthsClampedUTC(effectiveNotice, months);
+      const exitDate = nextAllowedTerminationDate(rawEnd, 'month_end');
+      const totalWaitDays = diffDaysUTC(noticeDate, exitDate);
+
+      return {
+        domain: 'mrg',
+        leaseMode,
+        direction,
+        leaseStart,
+        lockInEndDate,
+        earliestExitDate,
+        inLockIn,
+        months,
+        noticeDate,
+        effectiveNotice,
+        exitDate,
+        targetAdjusted: false,
+        totalWaitDays
+      };
+    }
+
+    // Reverse: desired exit date -> valid exit date & latest notice receipt date
+    const requestedTarget = refDate;
+    let validExitDate = nextAllowedTerminationDate(requestedTarget, 'month_end');
+    let beforeEarliestExit = false;
+    if (leaseMode === 'fixed_mrg' && validExitDate < earliestExitDate) {
+      beforeEarliestExit = true;
+      validExitDate = earliestExitDate;
+    }
+    const targetAdjusted = validExitDate !== requestedTarget;
+    const latestNoticeDate = latestNoticeForTargetDate(validExitDate, 0, months);
+    const inLockIn = leaseMode === 'fixed_mrg' && latestNoticeDate < lockInEndDate;
+    const totalWaitDays = diffDaysUTC(latestNoticeDate, validExitDate);
+
+    return {
+      domain: 'mrg',
+      leaseMode,
+      direction,
+      leaseStart,
+      lockInEndDate,
+      earliestExitDate,
+      inLockIn,
+      beforeEarliestExit,
+      months,
+      noticeDate: latestNoticeDate,
+      effectiveNotice: latestNoticeDate,
+      exitDate: validExitDate,
+      requestedTarget,
+      targetAdjusted,
+      totalWaitDays
+    };
+  }
+
+  function isLawReviewDue(todayIso, meta = LAW_META) {
+    if (!parseISODate(todayIso) || !parseISODate(meta?.reviewDue)) return false;
+    return todayIso > meta.reviewDue;
+  }
+
+  function buildFormalLetter(result, details = {}) {
+    const clean = (v, fallback) => {
+      const s = String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim();
+      return s || fallback;
+    };
+    const senderName = clean(details.senderName, '[Absender: Vor- und Nachname / Firma]');
+    const senderAddr = clean(details.senderAddr, '[Straße, PLZ Ort]');
+    const recipientName = clean(details.recipientName, '[Empfänger: Name / Hausverwaltung / Firma]');
+    const recipientAddr = clean(details.recipientAddr, '[Straße, PLZ Ort]');
+    const contractRef = clean(details.contractRef, '');
+    const placeDate = clean(details.placeDate, `Wien, am ${formatATDate(result.noticeDate)}`);
+    const exitStr = formatATDate(result.exitDate);
+    const noticeStr = formatATDate(result.noticeDate);
+
+    let subject;
+    let bodyLines;
+    let signName = senderName;
+
+    if (result.domain === 'angg') {
+      const isEmployer = result.role === 'employer';
+      subject = isEmployer
+        ? 'Kündigung des Dienstverhältnisses (Arbeitgeberkündigung)'
+        : 'Kündigung des Dienstverhältnisses (Arbeitnehmerkündigung)';
+      const ruleText = result.probation
+        ? 'gemäß § 19 Abs. 2 AngG (Auflösung im Probemonat)'
+        : isEmployer
+          ? `gemäß § 20 Abs. ${result.termRule === '15th_or_month_end' ? '3' : '2'} AngG unter Einhaltung der gesetzlichen Kündigungsfrist`
+          : 'gemäß § 20 Abs. 4 AngG unter Einhaltung der Kündigungsfrist zum Monatsletzten';
+      bodyLines = [
+        `Sehr geehrte Damen und Herren,`,
+        ``,
+        isEmployer
+          ? `hiermit kündigen wir das bestehende Dienstverhältnis${contractRef ? ` (${contractRef})` : ''} ${ruleText} mit Wirkung zum ${exitStr}.`
+          : `hiermit kündige ich mein bestehendes Dienstverhältnis${contractRef ? ` (${contractRef})` : ''} ${ruleText} mit Wirkung zum ${exitStr}.`,
+        ``,
+        `Das Kündigungsschreiben geht am ${noticeStr} zu. Bis zum Beendigungsdatum wird die ordnungsgemäße Übergabe sichergestellt.`,
+        isEmployer
+          ? `Bitte bestätigen Sie den Erhalt dieses Schreibens auf der beigefügten Kopie.`
+          : `Ich ersuche um schriftliche Bestätigung des Erhalts sowie um zeitgerechte Ausstellung des Dienstzeugnisses und der Endabrechnung.`
+      ];
+    } else {
+      const isFixed = result.leaseMode === 'fixed_mrg';
+      const isAbgb = result.leaseMode === 'abgb';
+      subject = isFixed
+        ? 'Kündigung des Mietvertrages gemäß § 29 Abs. 2 MRG'
+        : 'Kündigung des Mietvertrages';
+      const ruleText = isFixed
+        ? 'gemäß § 29 Abs. 2 MRG unter Einhaltung der dreimonatigen Kündigungsfrist zum Monatsletzten'
+        : isAbgb
+          ? 'gemäß § 1116 ABGB unter Einhaltung der einmonatigen Kündigungsfrist zum Monatsletzten'
+          : 'unter Einhaltung der dreimonatigen Kündigungsfrist zum Monatsletzten';
+      bodyLines = [
+        `Sehr geehrte Damen und Herren,`,
+        ``,
+        `hiermit kündige ich das Mietverhältnis${contractRef ? ` für das Mietobjekt „${contractRef}“` : ' für die von mir gemietete Wohnung'} ${ruleText} mit Wirkung zum ${exitStr}.`,
+        ``,
+        `Die Kündigung erfolgt schriftlich (Zugang am ${noticeStr}). Ich bitte um schriftliche Eingangsbestätigung sowie um Terminvereinbarung für die Wohnungsübergabe und die Abrechnung der Kaution.`
+      ];
+    }
+
+    return {
+      senderName,
+      senderAddr,
+      recipientName,
+      recipientAddr,
+      contractRef,
+      placeDate,
+      subject,
+      bodyLines,
+      closing: 'Mit freundlichen Grüßen',
+      signName,
+      receiptNote: 'Eingang bestätigt am: _______________   Unterschrift: _______________'
+    };
+  }
+
+  const api = {
+    LAW_META,
+    ANGG_TIERS,
+    parseISODate,
+    formatISOParts,
+    toUTCms,
+    fromUTCms,
+    lastDayOfMonth,
+    addDaysUTC,
+    addMonthsClampedUTC,
+    diffDaysUTC,
+    formatATDate,
+    completedYearsBetween,
+    getAnggEmployerTier,
+    nextAllowedTerminationDate,
+    latestNoticeForTargetDate,
+    computeAnggNotice,
+    computeMrgNotice,
+    isLawReviewDue,
+    buildFormalLetter
+  };
+
+  if (typeof globalThis !== 'undefined') globalThis.AtKuendigungCalc = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})();
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Calc = globalThis.AtKuendigungCalc;
+  const STORAGE_KEY = 'at-kuendigung.state.v1';
+  const LANG_KEY = 'at-kuendigung.language';
+
+  function localTodayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function defaultState() {
+    const today = localTodayISO();
+    const entryDefault = Calc.addMonthsClampedUTC(today, -36); // 3 completed years
+    const leaseDefault = Calc.addMonthsClampedUTC(today, -14); // Past 1-year lock-in
+    return {
+      schemaVersion: 1,
+      domain: 'angg',
+      role: 'employer',
+      jobDirection: 'forward',
+      entryDate: entryDefault,
+      jobRefDate: today,
+      employerTerm: 'quarter',
+      probation: false,
+      employeeMonths: 1,
+      leaseMode: 'fixed_mrg',
+      mrgDirection: 'forward',
+      leaseStart: leaseDefault,
+      mrgRefDate: today,
+      senderName: '',
+      senderAddr: '',
+      recipientName: '',
+      recipientAddr: '',
+      contractRef: ''
+    };
+  }
+
+  function sanitizeState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== 'object') return base;
+    return {
+      schemaVersion: 1,
+      domain: raw.domain === 'mrg' ? 'mrg' : 'angg',
+      role: raw.role === 'employee' ? 'employee' : 'employer',
+      jobDirection: raw.jobDirection === 'reverse' ? 'reverse' : 'forward',
+      entryDate: Calc.parseISODate(raw.entryDate) ? raw.entryDate : base.entryDate,
+      jobRefDate: Calc.parseISODate(raw.jobRefDate) ? raw.jobRefDate : base.jobRefDate,
+      employerTerm: raw.employerTerm === '15th_or_month_end' ? '15th_or_month_end' : 'quarter',
+      probation: Boolean(raw.probation),
+      employeeMonths: [1, 2, 3, 6].includes(Number(raw.employeeMonths)) ? Number(raw.employeeMonths) : 1,
+      leaseMode: ['fixed_mrg', 'open_mrg', 'abgb'].includes(raw.leaseMode) ? raw.leaseMode : 'fixed_mrg',
+      mrgDirection: raw.mrgDirection === 'reverse' ? 'reverse' : 'forward',
+      leaseStart: Calc.parseISODate(raw.leaseStart) ? raw.leaseStart : base.leaseStart,
+      mrgRefDate: Calc.parseISODate(raw.mrgRefDate) ? raw.mrgRefDate : base.mrgRefDate,
+      senderName: String(raw.senderName ?? '').slice(0, 120),
+      senderAddr: String(raw.senderAddr ?? '').slice(0, 160),
+      recipientName: String(raw.recipientName ?? '').slice(0, 120),
+      recipientAddr: String(raw.recipientAddr ?? '').slice(0, 160),
+      contractRef: String(raw.contractRef ?? '').slice(0, 120)
+    };
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return defaultState();
+      return sanitizeState(JSON.parse(saved));
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function saveState(st) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    } catch { /* Ignore quota or private mode failures */ }
+  }
+
+  let state = loadState();
+  let mobileTab = state.domain === 'mrg' ? 'mrg' : 'job';
+  let undoSnapshot = null;
+  let toastTimer = null;
+
+  globalThis.isCleanForUpdate = () =>
+    !state.senderName && !state.senderAddr && !state.recipientName && !state.recipientAddr;
+
+  const $ = id => document.getElementById(id);
+
+  function currentLang() {
+    return document.documentElement.lang === 'de' ? 'de' : 'en';
+  }
+
+  function t(key, vars = null) {
+    const lang = currentLang();
+    let str = messages[lang]?.[key] ?? messages.en[key] ?? '';
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
-      } catch {}
-    }
-    try {
-      const area = document.createElement('textarea');
-      area.value = summary;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.append(area);
-      area.select();
-      const ok = document.execCommand('copy');
-      area.remove();
-      showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    return str;
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  async function copyTextSafe(text) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch { /* fallback below */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  function showToast(text, undoFn = null) {
+    const toast = $('toast');
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.replaceChildren();
+    const span = document.createElement('span');
+    span.textContent = text;
+    toast.append(span);
+    if (undoFn) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = t('undo');
+      btn.onclick = () => {
+        undoFn();
+        try { toast.hidePopover?.(); } catch { /* noop */ }
+        showToast(t('restored'));
+      };
+      toast.append(btn);
+    }
+    try { toast.showPopover?.(); } catch { /* noop */ }
+    toastTimer = setTimeout(() => {
+      try { toast.hidePopover?.(); } catch { /* noop */ }
+    }, undoFn ? 4200 : 2000);
+  }
+
+  function applyStaticTranslations() {
+    const lang = currentLang();
+    const dict = messages[lang];
+    for (const el of document.querySelectorAll('[data-text]')) {
+      const key = el.dataset.text;
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    }
+    $('help')?.setAttribute('aria-label', dict.help);
+    $('close')?.setAttribute('aria-label', dict.close);
+    $('moreApps')?.setAttribute('aria-label', dict.moreAppsAria);
+
+    const fb = $('feedback');
+    if (fb) {
+      const url = new URL(fb.getAttribute('href'));
+      url.searchParams.set('lang', lang);
+      fb.setAttribute('href', url.href);
+    }
+
+    $('senderName').placeholder = dict.senderNamePh;
+    $('senderAddr').placeholder = dict.senderAddrPh;
+    $('recipientName').placeholder = dict.recipientNamePh;
+    $('recipientAddr').placeholder = dict.recipientAddrPh;
+    $('contractRef').placeholder = dict.contractRefPh;
+
+    $('guideSec1').innerHTML = dict.guideSec1;
+    $('guideSec2').innerHTML = dict.guideSec2;
+    $('guideSec3').innerHTML = dict.guideSec3
+      .replaceAll('{year}', Calc.LAW_META.taxYear)
+      .replaceAll('{authority}', Calc.LAW_META.authority);
+    $('disclaimerInline').textContent = t('disclaimer', {
+      year: Calc.LAW_META.taxYear,
+      authority: Calc.LAW_META.authority
+    });
+  }
+
+  function setupLanguages() {
+    const sel = $('language');
+    if (!sel) return;
+    const autoOpt = document.createElement('option');
+    autoOpt.value = 'auto';
+    autoOpt.dataset.text = 'auto';
+    autoOpt.textContent = messages.en.auto;
+    sel.append(autoOpt);
+
+    for (const code of Object.keys(messages)) {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = messages[code].name;
+      sel.append(opt);
+    }
+
+    let urlLang = null;
+    try {
+      const param = new URLSearchParams(location.search).get('lang');
+      urlLang = matchLanguage(param);
+    } catch { /* noop */ }
+
+    let stored = null;
+    try { stored = localStorage.getItem(LANG_KEY); } catch { /* noop */ }
+
+    const resolved = urlLang || matchLanguage(stored) ||
+      detectLanguage(typeof navigator !== 'undefined' ? navigator.languages : null, typeof navigator !== 'undefined' ? navigator.language : 'en');
+
+    document.documentElement.lang = resolved;
+    document.documentElement.dir = 'ltr';
+    sel.value = urlLang ? resolved : (matchLanguage(stored) ? stored : 'auto');
+
+    sel.addEventListener('change', () => {
+      const val = sel.value;
+      try {
+        if (val === 'auto') localStorage.removeItem(LANG_KEY);
+        else localStorage.setItem(LANG_KEY, val);
+      } catch { /* noop */ }
+      const next = val === 'auto'
+        ? detectLanguage(navigator.languages, navigator.language)
+        : (matchLanguage(val) || 'en');
+      document.documentElement.lang = next;
+      applyStaticTranslations();
+      render();
+    });
+  }
+
+  function syncTabs() {
+    const isDesktop = typeof matchMedia === 'function' && matchMedia('(min-width: 960px)').matches;
+    const ws = document.querySelector('.workspace');
+    if (ws) ws.dataset.mobileTab = mobileTab;
+    if (isDesktop) {
+      $('panelJob').classList.toggle('is-active', state.domain === 'angg');
+      $('panelMrg').classList.toggle('is-active', state.domain === 'mrg');
+      $('panelLetter').classList.add('is-active');
+    } else {
+      $('panelJob').classList.toggle('is-active', mobileTab === 'job');
+      $('panelMrg').classList.toggle('is-active', mobileTab === 'mrg');
+      $('panelLetter').classList.toggle('is-active', mobileTab === 'letter');
+    }
+    $('tabJob').setAttribute('aria-selected', String(mobileTab === 'job'));
+    $('tabMrg').setAttribute('aria-selected', String(mobileTab === 'mrg'));
+    $('tabLetter').setAttribute('aria-selected', String(mobileTab === 'letter'));
+    $('deskTabJob').classList.toggle('is-selected', state.domain === 'angg');
+    $('deskTabMrg').classList.toggle('is-selected', state.domain === 'mrg');
+  }
+
+  function formatPeriod(result) {
+    if (result.domain === 'angg' && result.probation) return t('resTermImmediate');
+    if (result.weeks > 0) return t('weeksLabel', { n: result.weeks });
+    return t('monthsLabel', { n: result.months });
+  }
+
+  function formatTermRule(result) {
+    if (result.domain === 'angg') {
+      if (result.probation) return t('badgeProbation');
+      if (result.termRule === 'quarter') return t('resTermQuarter');
+      if (result.termRule === '15th_or_month_end') return t('resTerm15OrEnd');
+    }
+    return t('resTermMonthEnd');
+  }
+
+  function render() {
+    syncTabs();
+
+    // Check LAW_META.reviewDue
+    const today = localTodayISO();
+    const overdue = Calc.isLawReviewDue(today, Calc.LAW_META);
+    $('lawReviewBanner').hidden = !overdue;
+    if (overdue) {
+      $('lawReviewText').textContent = t('lawReviewWarning', { date: Calc.formatATDate(Calc.LAW_META.reviewDue) });
+    }
+
+    // Sync form values
+    $('roleEmployerBtn').classList.toggle('is-selected', state.role === 'employer');
+    $('roleEmployeeBtn').classList.toggle('is-selected', state.role === 'employee');
+    $('jobDirForwardBtn').classList.toggle('is-selected', state.jobDirection === 'forward');
+    $('jobDirReverseBtn').classList.toggle('is-selected', state.jobDirection === 'reverse');
+    $('entryDate').value = state.entryDate;
+    $('jobRefDate').value = state.jobRefDate;
+    $('jobRefDateLabel').textContent = state.jobDirection === 'forward' ? t('noticeDateLabel') : t('targetDateLabel');
+    $('employerTerm').value = state.employerTerm;
+    $('employerTermField').hidden = state.role !== 'employer' || state.probation;
+    $('probationCheck').checked = state.probation;
+    $('empMonthsField').hidden = state.role !== 'employee' || state.probation;
+    $('empMonths').value = String(state.employeeMonths);
+
+    $('mrgFixedBtn').classList.toggle('is-selected', state.leaseMode === 'fixed_mrg');
+    $('mrgOpenBtn').classList.toggle('is-selected', state.leaseMode === 'open_mrg');
+    $('mrgAbgbBtn').classList.toggle('is-selected', state.leaseMode === 'abgb');
+    $('mrgDirForwardBtn').classList.toggle('is-selected', state.mrgDirection === 'forward');
+    $('mrgDirReverseBtn').classList.toggle('is-selected', state.mrgDirection === 'reverse');
+    $('leaseStart').value = state.leaseStart;
+    $('mrgRefDate').value = state.mrgRefDate;
+    $('mrgRefDateLabel').textContent = state.mrgDirection === 'forward' ? t('mrgNoticeLabel') : t('mrgTargetLabel');
+
+    $('senderName').value = state.senderName;
+    $('senderAddr').value = state.senderAddr;
+    $('recipientName').value = state.recipientName;
+    $('recipientAddr').value = state.recipientAddr;
+    $('contractRef').value = state.contractRef;
+
+    const anggRes = Calc.computeAnggNotice({
+      role: state.role,
+      direction: state.jobDirection,
+      entryDate: state.entryDate,
+      refDate: state.jobRefDate,
+      employerTerm: state.employerTerm,
+      probation: state.probation,
+      employeeMonths: state.employeeMonths
+    });
+
+    const mrgRes = Calc.computeMrgNotice({
+      leaseMode: state.leaseMode,
+      direction: state.mrgDirection,
+      leaseStart: state.leaseStart,
+      refDate: state.mrgRefDate
+    });
+
+    // Tenure readout
+    const tierObj = Calc.getAnggEmployerTier(anggRes.tenureYears);
+    const tierLabel = currentLang() === 'de' ? tierObj.labelDe : tierObj.labelEn;
+    $('tenureReadout').textContent = state.role === 'employer'
+      ? t('tenureReadout', { years: anggRes.tenureYears, tier: tierLabel })
+      : t('tenureReadout', { years: anggRes.tenureYears, tier: formatPeriod(anggRes) });
+
+    // MRG lock-in readout
+    $('mrgLockInfo').textContent = state.leaseMode === 'fixed_mrg'
+      ? t('mrgLockSummary', {
+        lockEnd: Calc.formatATDate(mrgRes.lockInEndDate),
+        earliestExit: Calc.formatATDate(mrgRes.earliestExitDate)
+      })
+      : `${formatPeriod(mrgRes)} · ${t('resTermMonthEnd')}`;
+
+    const activeRes = state.domain === 'mrg' ? mrgRes : anggRes;
+    const isReverse = activeRes.direction === 'reverse';
+    const headlineText = isReverse ? t('resLatestNoticeHeadline') : t('resExitHeadline');
+    const heroDateStr = isReverse ? Calc.formatATDate(activeRes.noticeDate) : Calc.formatATDate(activeRes.exitDate);
+    const periodStr = formatPeriod(activeRes);
+    const termStr = formatTermRule(activeRes);
+
+    let badgeText = t('badgeValid');
+    let badgeWarn = false;
+    let warnMsg = '';
+
+    if (activeRes.domain === 'angg') {
+      if (activeRes.probation) {
+        badgeText = t('badgeProbation');
+      } else if (activeRes.targetAdjusted) {
+        badgeText = t('badgeAdjusted');
+        badgeWarn = true;
+        warnMsg = t('warnTargetSnapped', { exit: Calc.formatATDate(activeRes.exitDate) });
+      }
+    } else {
+      if (activeRes.inLockIn || activeRes.beforeEarliestExit) {
+        badgeText = t('badgeLockIn');
+        badgeWarn = true;
+        warnMsg = activeRes.direction === 'forward'
+          ? t('warnLockInForward', {
+            lockEnd: Calc.formatATDate(activeRes.lockInEndDate),
+            exit: Calc.formatATDate(activeRes.exitDate)
+          })
+          : t('warnLockInReverse', {
+            lockEnd: Calc.formatATDate(activeRes.lockInEndDate),
+            exit: Calc.formatATDate(activeRes.exitDate)
+          });
+      } else if (activeRes.targetAdjusted) {
+        badgeText = t('badgeAdjusted');
+        badgeWarn = true;
+        warnMsg = t('warnTargetSnapped', { exit: Calc.formatATDate(activeRes.exitDate) });
+      }
+    }
+
+    // Desktop / Tab 3 Result Card
+    $('resDomainTag').textContent = activeRes.domain === 'mrg' ? t('resDomainMrg') : t('resDomainAngg');
+    $('resHeadline').textContent = headlineText;
+    $('resMainDate').textContent = heroDateStr;
+    $('resNoticeDate').textContent = Calc.formatATDate(activeRes.noticeDate);
+    $('resExitDate').textContent = Calc.formatATDate(activeRes.exitDate);
+    $('resPeriod').textContent = periodStr;
+    $('resCountdown').textContent = t('daysCount', { days: Math.max(0, activeRes.totalWaitDays) });
+    $('resStatusBadge').textContent = badgeText;
+    $('resStatusBadge').className = `status-badge ${badgeWarn ? 'is-warn' : 'is-valid'}`;
+    $('resAlertBox').hidden = !warnMsg;
+    $('resAlertBox').textContent = warnMsg;
+
+    // Mobile Summary Card
+    $('mobResHeadline').textContent = headlineText;
+    $('mobResMainDate').textContent = heroDateStr;
+    $('mobResBadge').textContent = badgeText;
+    $('mobResBadge').className = `status-badge ${badgeWarn ? 'is-warn' : 'is-valid'}`;
+    $('mobResPeriod').textContent = periodStr;
+    $('mobResTerm').textContent = termStr;
+    $('mobResWarn').hidden = !warnMsg;
+    $('mobResWarn').textContent = warnMsg;
+
+    // Tier strip vs MRG milestones
+    const isAngg = activeRes.domain === 'angg';
+    $('anggTierWrap').hidden = !isAngg;
+    $('mrgMilestoneWrap').hidden = isAngg;
+    if (isAngg) {
+      $('anggTierLabel').textContent = t('tierHeader', { years: anggRes.tenureYears });
+      const strip = $('anggTierStrip');
+      strip.replaceChildren();
+      for (const tier of Calc.ANGG_TIERS) {
+        const div = document.createElement('div');
+        div.className = 'tier-step' + (state.role === 'employer' && !state.probation && tier.id === anggRes.tierId ? ' is-active' : '');
+        const r = document.createElement('span');
+        r.textContent = currentLang() === 'de' ? tier.rangeDe : tier.rangeEn;
+        const l = document.createElement('strong');
+        l.textContent = currentLang() === 'de' ? tier.labelDe : tier.labelEn;
+        div.append(r, l);
+        strip.append(div);
+      }
+    } else {
+      $('mileStart').textContent = Calc.formatATDate(mrgRes.leaseStart);
+      $('mileLock').textContent = state.leaseMode === 'fixed_mrg' ? Calc.formatATDate(mrgRes.lockInEndDate) : '—';
+      $('mileExit').textContent = Calc.formatATDate(mrgRes.earliestExitDate);
+    }
+
+    // Formal German Letter
+    const letter = Calc.buildFormalLetter(activeRes, state);
+    $('docSenderName').textContent = letter.senderName;
+    $('docSenderAddr').textContent = letter.senderAddr;
+    $('docRecipientName').textContent = letter.recipientName;
+    $('docRecipientAddr').textContent = letter.recipientAddr;
+    $('docPlaceDate').textContent = letter.placeDate;
+    $('docSubject').textContent = letter.subject;
+
+    const bodyEl = $('docBody');
+    bodyEl.replaceChildren();
+    for (const line of letter.bodyLines) {
+      if (!line) continue;
+      const p = document.createElement('p');
+      p.textContent = line;
+      bodyEl.append(p);
+    }
+    $('docClosing').textContent = letter.closing;
+    $('docSignName').textContent = letter.signName;
+    $('docReceipt').textContent = letter.receiptNote;
+  }
+
+  function updateState(patch) {
+    state = sanitizeState({ ...state, ...patch });
+    saveState(state);
+    render();
+  }
+
+  function wireControls() {
+    $('version').textContent = RELEASE;
+
+    // Tabs
+    $('tabJob').onclick = () => { mobileTab = 'job'; updateState({ domain: 'angg' }); };
+    $('tabMrg').onclick = () => { mobileTab = 'mrg'; updateState({ domain: 'mrg' }); };
+    $('tabLetter').onclick = () => { mobileTab = 'letter'; syncTabs(); };
+    $('deskTabJob').onclick = () => { mobileTab = 'job'; updateState({ domain: 'angg' }); };
+    $('deskTabMrg').onclick = () => { mobileTab = 'mrg'; updateState({ domain: 'mrg' }); };
+    $('mobileOpenLetterBtn').onclick = () => { mobileTab = 'letter'; syncTabs(); };
+
+    // AngG inputs
+    $('roleEmployerBtn').onclick = () => updateState({ role: 'employer' });
+    $('roleEmployeeBtn').onclick = () => updateState({ role: 'employee' });
+    $('jobDirForwardBtn').onclick = () => updateState({ jobDirection: 'forward' });
+    $('jobDirReverseBtn').onclick = () => updateState({ jobDirection: 'reverse' });
+    $('entryDate').addEventListener('input', e => {
+      if (Calc.parseISODate(e.target.value)) updateState({ entryDate: e.target.value });
+    });
+    $('jobRefDate').addEventListener('input', e => {
+      if (Calc.parseISODate(e.target.value)) updateState({ jobRefDate: e.target.value });
+    });
+    $('employerTerm').addEventListener('change', e => updateState({ employerTerm: e.target.value }));
+    $('probationCheck').addEventListener('change', e => updateState({ probation: e.target.checked }));
+    $('empMonths').addEventListener('change', e => updateState({ employeeMonths: Number(e.target.value) }));
+
+    // MRG inputs
+    $('mrgFixedBtn').onclick = () => updateState({ leaseMode: 'fixed_mrg' });
+    $('mrgOpenBtn').onclick = () => updateState({ leaseMode: 'open_mrg' });
+    $('mrgAbgbBtn').onclick = () => updateState({ leaseMode: 'abgb' });
+    $('mrgDirForwardBtn').onclick = () => updateState({ mrgDirection: 'forward' });
+    $('mrgDirReverseBtn').onclick = () => updateState({ mrgDirection: 'reverse' });
+    $('leaseStart').addEventListener('input', e => {
+      if (Calc.parseISODate(e.target.value)) updateState({ leaseStart: e.target.value });
+    });
+    $('mrgRefDate').addEventListener('input', e => {
+      if (Calc.parseISODate(e.target.value)) updateState({ mrgRefDate: e.target.value });
+    });
+
+    // Letter parties
+    for (const id of ['senderName', 'senderAddr', 'recipientName', 'recipientAddr', 'contractRef']) {
+      $(id).addEventListener('input', e => updateState({ [id]: e.target.value }));
+    }
+
+    // Sample & Reset with Undo
+    $('loadSampleBtn').onclick = () => {
+      const prev = { ...state };
+      const today = localTodayISO();
+      const sample = state.domain === 'mrg'
+        ? {
+          senderName: 'Anna Gruber',
+          senderAddr: 'Mariahilfer Straße 84/12, 1070 Wien',
+          recipientName: 'Alpenblick Hausverwaltung GmbH',
+          recipientAddr: 'Schottenring 19, 1010 Wien',
+          contractRef: 'Wohnung Top 12 (1070 Wien)',
+          leaseStart: Calc.addMonthsClampedUTC(today, -15),
+          mrgRefDate: today
+        }
+        : {
+          senderName: 'Lukas Berger',
+          senderAddr: 'Praterstraße 42/7, 1020 Wien',
+          recipientName: 'Donau Tech GmbH',
+          recipientAddr: 'Am Belvedere 4, 1100 Wien',
+          contractRef: 'Personalnr. 2048',
+          entryDate: Calc.addMonthsClampedUTC(today, -66), // 5.5 years -> 3 months
+          jobRefDate: today
+        };
+      if (sample && $('letterDetails')) $('letterDetails').open = false;
+      updateState(sample);
+      showToast(t('sampleLoaded'), () => {
+        state = sanitizeState(prev);
+        saveState(state);
+        render();
+      });
+    };
+
+    $('resetBtn').onclick = () => {
+      const prev = { ...state };
+      const fresh = defaultState();
+      fresh.domain = prev.domain;
+      updateState(fresh);
+      showToast(t('resetDone'), () => {
+        state = sanitizeState(prev);
+        saveState(state);
+        render();
+      });
+    };
+
+    // Print & Copy
+    $('printBtn').onclick = () => {
+      showToast(t('printToast'));
+      if (typeof window.print === 'function') window.print();
+    };
+
+    $('copyLetterBtn').onclick = async () => {
+      const activeRes = state.domain === 'mrg'
+        ? Calc.computeMrgNotice({ leaseMode: state.leaseMode, direction: state.mrgDirection, leaseStart: state.leaseStart, refDate: state.mrgRefDate })
+        : Calc.computeAnggNotice({ role: state.role, direction: state.jobDirection, entryDate: state.entryDate, refDate: state.jobRefDate, employerTerm: state.employerTerm, probation: state.probation, employeeMonths: state.employeeMonths });
+      const letter = Calc.buildFormalLetter(activeRes, state);
+      const plain = [
+        letter.senderName,
+        letter.senderAddr,
+        '',
+        letter.recipientName,
+        letter.recipientAddr,
+        '',
+        letter.placeDate,
+        '',
+        letter.subject,
+        '',
+        ...letter.bodyLines,
+        '',
+        letter.closing,
+        letter.signName,
+        '',
+        letter.receiptNote
+      ].join('\n');
+      const ok = await copyTextSafe(plain);
+      showToast(ok ? t('letterCopied') : t('copyFailed'));
+    };
+
+    // Help dialog & Share
+    const dialog = document.querySelector('dialog');
+    $('help').onclick = () => dialog?.showModal();
+    dialog?.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    $('share').onclick = async () => {
+      const shareUrl = 'https://peterkuo.github.io/at-kuendigung/';
+      const text = t('shareSummary');
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: t('appTitle'), text, url: shareUrl });
+          showToast(t('shareDone'));
+          return;
+        }
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+      const ok = await copyTextSafe(`${text}\n${shareUrl}`);
+      showToast(ok ? t('shareCopied') : t('shareFailed'));
+    };
+
+    if (typeof matchMedia === 'function') {
+      matchMedia('(min-width: 960px)').addEventListener('change', syncTabs);
+    }
+
+    $('fatalRecoverBtn').onclick = () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* noop */ }
+      state = defaultState();
+      $('fatalBanner').hidden = true;
+      render();
+    };
+  }
+
+  function boot() {
+    try {
+      setupLanguages();
+      applyStaticTranslations();
+      wireControls();
+      render();
+    } catch {
+      const banner = $('fatalBanner');
+      if (banner) banner.hidden = false;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
 </script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 'use strict';
 
-// Adapt this guard when replacing the counter. Preserve any work in progress.
+// Preserve any work in progress before reloading for an update.
 function canApplyUpdate() {
-  return count === 0;
+  return typeof isCleanForUpdate === 'function' ? isCleanForUpdate() : true;
 }
 
 const fromWebApps = (typeof window !== 'undefined' && window.__fromWebApps === true) ||
