@@ -44,8 +44,8 @@
       domain: raw.domain === 'mrg' ? 'mrg' : 'angg',
       role: raw.role === 'employee' ? 'employee' : 'employer',
       jobDirection: raw.jobDirection === 'reverse' ? 'reverse' : 'forward',
-      entryDate: Calc.parseISODate(raw.entryDate) ? raw.entryDate : base.entryDate,
-      jobRefDate: Calc.parseISODate(raw.jobRefDate) ? raw.jobRefDate : base.jobRefDate,
+      entryDate: raw.entryDate === '' || Calc.parseISODate(raw.entryDate) ? raw.entryDate : base.entryDate,
+      jobRefDate: raw.jobRefDate === '' || Calc.parseISODate(raw.jobRefDate) ? raw.jobRefDate : base.jobRefDate,
       employerTerm: raw.employerTerm === '15th_or_month_end' ? '15th_or_month_end' : 'quarter',
       probation: Boolean(raw.probation),
       employeeMonths: [1, 2, 3, 6].includes(Number(raw.employeeMonths)) ? Number(raw.employeeMonths) : 1,
@@ -307,7 +307,8 @@
     $('recipientAddr').value = state.recipientAddr;
     $('contractRef').value = state.contractRef;
 
-    const anggRes = Calc.computeAnggNotice({
+    const datesOK = Calc.validJobDates(state.entryDate, state.jobRefDate);
+    const anggRes = datesOK && Calc.computeAnggNotice({
       role: state.role,
       direction: state.jobDirection,
       entryDate: state.entryDate,
@@ -317,6 +318,21 @@
       employeeMonths: state.employeeMonths
     });
 
+    const invalidJob = state.domain === 'angg' && (!datesOK ||
+      !Calc.validJobDates(state.entryDate, state.jobRefDate, anggRes.noticeDate));
+    document.body.classList.toggle('invalid-job', invalidJob);
+    for (const id of ['printBtn','copyLetterBtn','tabLetter','mobileOpenLetterBtn']) $(id).disabled = invalidJob;
+    if (invalidJob) {
+      $('tenureReadout').textContent = currentLang() === 'de'
+        ? 'Beide Daten eingeben. Der Zugang darf nicht vor dem Eintritt liegen.'
+        : 'Enter both dates. Notice cannot precede employment.';
+      for (const id of ['resStatusBadge','mobResBadge']) {
+        $(id).className = 'status-badge is-warn';
+        $(id).textContent = '';
+      }
+      for (const id of ['resMainDate','resNoticeDate','resExitDate','mobResMainDate','docBody','docSubject']) $(id).textContent = '';
+      return;
+    }
     const mrgRes = Calc.computeMrgNotice({
       leaseMode: state.leaseMode,
       direction: state.mrgDirection,
@@ -324,12 +340,14 @@
       refDate: state.mrgRefDate
     });
 
-    // Tenure readout
-    const tierObj = Calc.getAnggEmployerTier(anggRes.tenureYears);
-    const tierLabel = currentLang() === 'de' ? tierObj.labelDe : tierObj.labelEn;
-    $('tenureReadout').textContent = state.role === 'employer'
-      ? t('tenureReadout', { years: anggRes.tenureYears, tier: tierLabel })
-      : t('tenureReadout', { years: anggRes.tenureYears, tier: formatPeriod(anggRes) });
+    if (anggRes) {
+      // Tenure readout
+      const tierObj = Calc.getAnggEmployerTier(anggRes.tenureYears);
+      const tierLabel = currentLang() === 'de' ? tierObj.labelDe : tierObj.labelEn;
+      $('tenureReadout').textContent = state.role === 'employer'
+        ? t('tenureReadout', { years: anggRes.tenureYears, tier: tierLabel })
+        : t('tenureReadout', { years: anggRes.tenureYears, tier: formatPeriod(anggRes) });
+    }
 
     // MRG lock-in readout
     $('mrgLockInfo').textContent = state.leaseMode === 'fixed_mrg'
@@ -470,10 +488,10 @@
     $('jobDirForwardBtn').onclick = () => updateState({ jobDirection: 'forward' });
     $('jobDirReverseBtn').onclick = () => updateState({ jobDirection: 'reverse' });
     $('entryDate').addEventListener('input', e => {
-      if (Calc.parseISODate(e.target.value)) updateState({ entryDate: e.target.value });
+      updateState({ entryDate: e.target.value });
     });
     $('jobRefDate').addEventListener('input', e => {
-      if (Calc.parseISODate(e.target.value)) updateState({ jobRefDate: e.target.value });
+      updateState({ jobRefDate: e.target.value });
     });
     $('employerTerm').addEventListener('change', e => updateState({ employerTerm: e.target.value }));
     $('probationCheck').addEventListener('change', e => updateState({ probation: e.target.checked }));

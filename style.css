@@ -866,3 +866,5 @@ dialog footer {
     line-height: 1.55;
   }
 }
+
+body.invalid-job #panelLetter, body.invalid-job #mobileResultSummary, body.invalid-job #letterSheet { display: none !important; }

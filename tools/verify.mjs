@@ -446,3 +446,11 @@ test('interactive controls with ids in index.html are wired in scripts', () => {
     assert.ok(wired, `Orphan <${tag} id="${id}"> in index.html is never referenced by any script`);
   }
 });
+
+test('job dates must include both dates and allow notice no earlier than entry', () => {
+  const entry = '2022-01-01';
+  for (const ref of ['2020-01-01','']) assert.equal(calc.validJobDates(entry,ref),false);
+  assert.equal(calc.validJobDates('',entry),false);
+  assert.equal(calc.validJobDates(entry,entry),true);
+  assert.equal(calc.validJobDates(entry,'2022-01-10','2021-12-31'),false);
+});

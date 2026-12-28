@@ -53,3 +53,7 @@
 - **正式網址**：https://peterkuo.github.io/at-kuendigung/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs at-kuendigung --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## v002
+
+勞動通知須有完整日期，通知不得早於到職。保留空白草稿，無效時撤下結果及信件並停用複製列印，租約分開判斷。

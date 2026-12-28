@@ -143,6 +143,11 @@
     return targetIso;
   }
 
+  function validJobDates(entry, ref, notice) {
+    return Boolean(parseISODate(entry) && parseISODate(ref) && entry <= ref &&
+      (notice === undefined || (parseISODate(notice) && entry <= notice)));
+  }
+
   function computeAnggNotice(opts) {
     const role = opts?.role === 'employee' ? 'employee' : 'employer';
     const direction = opts?.direction === 'reverse' ? 'reverse' : 'forward';
@@ -392,6 +397,7 @@
     diffDaysUTC,
     formatATDate,
     completedYearsBetween,
+    validJobDates,
     getAnggEmployerTier,
     nextAllowedTerminationDate,
     latestNoticeForTargetDate,
